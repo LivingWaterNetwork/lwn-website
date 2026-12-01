@@ -38,8 +38,8 @@ const tiers = [
     accentColor: "text-spring",
     benefits: [
       "Founding partner recognition on LWN publications and site",
-      "Dedicated speaking segment at the annual Gala — share your story, your why, and your ministry or business with 150 of Atlanta's top CEOs and executive pastors",
-      "Reserved VIP table (8 seats) at the annual Black Tie Gala",
+      "Dedicated speaking segment at Headwaters, our annual Gala — share your story, your why, and your ministry or business with 150 of Atlanta's top CEOs and executive pastors",
+      "Reserved VIP table (8 seats) at Headwaters, our annual Black Tie Gala",
       "Quarterly impact meetings with the Executive Director",
       "Logo placement on website, materials, and cohort curriculum",
       "Annual impact report with full program metrics",
@@ -55,8 +55,8 @@ const tiers = [
     accentColor: "text-spring",
     benefits: [
       "Named recognition on website partner page and annual report",
-      "Featured acknowledgment at the annual Gala in front of 150 CEOs and executive pastors",
-      "Reserved table (4 seats) at the annual Black Tie Gala",
+      "Featured acknowledgment at Headwaters in front of 150 CEOs and executive pastors",
+      "Reserved table (4 seats) at Headwaters, our annual Black Tie Gala",
       "Bi-annual impact briefings with the LWN leadership team",
       "Logo placement on cohort materials and website",
       "Certificate of partnership and tax receipt",
@@ -71,7 +71,7 @@ const tiers = [
     accentColor: "text-[#0A77BC]",
     benefits: [
       "Named recognition on the LWN website partner page",
-      "Invitation to annual Gala",
+      "Invitation to Headwaters, our annual Gala",
       "Annual impact update and program report",
       "Certificate of partnership and tax receipt",
     ],
@@ -85,7 +85,7 @@ const tiers = [
     accentColor: "text-[#0A77BC]",
     benefits: [
       "Recognition on the LWN website community page",
-      "Includes one ticket to the annual Black Tie Gala",
+      "Includes one ticket to Headwaters, our annual Black Tie Gala",
       "Annual impact newsletter and program updates",
       "Certificate of appreciation and tax receipt",
     ],
@@ -96,7 +96,7 @@ const monthlyTiers = [
   { label: "Seed", amount: "$25/mo", desc: "Weekly curriculum materials for one participant" },
   { label: "Root", amount: "$50/mo", desc: "One facilitated group formation session per month" },
   { label: "Branch", amount: "$100/mo", desc: "Full month of coaching and community for one leader" },
-  { label: "Vine", amount: "$250/mo", desc: "Meaningful investment toward one leader's formation journey — includes one ticket to our annual Black Tie Gala" },
+  { label: "Vine", amount: "$250/mo", desc: "Meaningful investment toward one leader's formation journey — includes one ticket to Headwaters, our annual Black Tie Gala" },
 ];
 
 const roadmap = [
@@ -302,9 +302,9 @@ export function PartnershipContent() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             className="mb-14"
-            label="The Annual Gala"
+            label="Headwaters · The Annual Gala"
             heading="Help Us Build the Room"
-            subheading="The LWN Black Tie Gala is our primary annual fundraising event — 150 CEOs and executive pastors, Black Tie, Atlanta. A high-scale vision night and Kingdom networking experience that launches each year of ministry. We need partners to help make it possible."
+            subheading="Headwaters, the LWN Black Tie Gala, is our primary annual fundraising event — 150 CEOs and executive pastors, Black Tie, Atlanta. A high-scale vision night and Kingdom networking experience that launches each year of ministry. We need partners to help make it possible."
             subheadingClassName="text-slate font-sans text-sm max-w-2xl mx-auto mt-3 leading-relaxed"
           />
 
@@ -312,7 +312,7 @@ export function PartnershipContent() {
           <StaggerChildren className="grid sm:grid-cols-3 gap-4 mb-12">
             {[
               { icon: "01", label: "150 Guests", desc: "CEOs, executive pastors, and high-influence Kingdom leaders — curated, not open-access" },
-              { icon: "02", label: "Black Tie", desc: "Atlanta-area ballroom venue — Winter 2026, formal atmosphere, professional production" },
+              { icon: "02", label: "Black Tie", desc: "Atlanta-area ballroom venue — Summer 2027, formal atmosphere, professional production" },
               { icon: "03", label: "Vision Night", desc: "Part celebration, part launch — this is the annual moment LWN casts vision and invites partners in" },
             ].map(({ icon, label, desc }) => (
               <StaggerItem key={label} className="bg-mist rounded-xl p-6 text-center">
@@ -344,7 +344,7 @@ export function PartnershipContent() {
                 ))}
               </div>
               <div className="mt-6 pt-4 border-t border-white/20 flex items-center justify-between">
-                <p className="font-sans font-bold text-white text-sm">Total Gala Production Budget</p>
+                <p className="font-sans font-bold text-white text-sm">Total Headwaters Production Budget</p>
                 <p className="font-serif text-2xl font-semibold text-spring">$46,000 – $97,000</p>
               </div>
               <p className="mt-2 text-white/40 text-xs font-sans italic">
@@ -357,7 +357,7 @@ export function PartnershipContent() {
           <StaggerChildren className="grid md:grid-cols-2 gap-6 mb-10">
             <StaggerItem className="bg-mist rounded-xl p-6">
               <p className="text-xs font-extrabold font-sans uppercase tracking-widest text-[#0A77BC] mb-3">Revenue Potential</p>
-              <h4 className="font-serif text-xl font-semibold text-navy mb-4">How the Gala Pays for Itself</h4>
+              <h4 className="font-serif text-xl font-semibold text-navy mb-4">How Headwaters Pays for Itself</h4>
               <ul className="space-y-3 text-sm font-sans text-slate">
                 <li className="flex justify-between border-b border-white pb-2">
                   <span>Ticket sales (150 × $250)</span>
@@ -378,7 +378,7 @@ export function PartnershipContent() {
               </ul>
             </StaggerItem>
             <StaggerItem className="bg-mist rounded-xl p-6">
-              <p className="text-xs font-extrabold font-sans uppercase tracking-widest text-copper mb-3">Gala Sponsorship Tables</p>
+              <p className="text-xs font-extrabold font-sans uppercase tracking-widest text-copper mb-3">Headwaters Sponsorship Tables</p>
               <h4 className="font-serif text-xl font-semibold text-navy mb-4">Reserve a Table</h4>
               <ul className="space-y-3 text-sm font-sans text-slate">
                 {[
@@ -401,10 +401,10 @@ export function PartnershipContent() {
 
           <FadeInSection className="text-center">
             <Link href="/partnership/sponsor-the-gala" className="btn-copper">
-              Sponsor the Gala
+              Sponsor Headwaters
             </Link>
             <p className="mt-3 text-xs text-slate/50 font-sans">
-              Gala date and venue TBD — Winter 2026. Reach out to reserve your table early.
+              Headwaters date and venue TBD — Summer 2027. Reach out to reserve your table early.
             </p>
           </FadeInSection>
         </div>

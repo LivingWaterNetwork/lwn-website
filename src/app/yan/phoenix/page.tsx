@@ -17,7 +17,7 @@ const stats = getCityStats("phoenix", ["youngAdults", "faith", "loneliness"]);
 
 export const metadata: Metadata = {
   ...canonical("/yan/phoenix"),
-  title: "YAN Phoenix | Young Adults Network Phoenix",
+  title: { absolute: "YAN Phoenix | Young Adults Network Phoenix" },
   description:
     "YAN is coming to Phoenix and the Valley — connecting the young-adult ministries, groups, pastors, and leaders across metro Phoenix into one shared mission.",
   openGraph: {

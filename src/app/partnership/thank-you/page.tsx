@@ -23,7 +23,7 @@ const COPY: Record<string, { kicker: string; title: string; body: string }> = {
     kicker: "Thank You",
     title: "See You in the Room",
     body:
-      "Thank you for stepping toward the Gala with us. Our team has your sponsorship interest and will follow up shortly to confirm details, seating, and next steps as the date and venue are finalized.",
+      "Thank you for stepping toward Headwaters with us. Our team has your sponsorship interest and will follow up shortly to confirm details, seating, and next steps as the date and venue are finalized.",
   },
   default: {
     kicker: "Thank You",

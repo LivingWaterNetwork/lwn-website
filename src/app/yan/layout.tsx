@@ -19,11 +19,11 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   title: {
-    default: "YAN Atlanta | Young Adults Network Atlanta",
-    template: "%s | YAN Atlanta",
+    default: "YAN | Young Adults Network",
+    template: "%s | YAN · Young Adults Network",
   },
   description:
-    "YAN Atlanta connects the young-adult ministries, groups, pastors, and leaders already serving metro Atlanta into one shared mission — a movement, not a program.",
+    "YAN connects the young-adult ministries, groups, pastors, and leaders already serving each city into one shared mission — a movement, not a program.",
 };
 
 export default function YanLayout({ children }: { children: React.ReactNode }) {

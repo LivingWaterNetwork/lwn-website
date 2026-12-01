@@ -42,10 +42,10 @@ export function YanStatsStrip({
         ))}
       </StaggerChildren>
       <FadeInSection delay={0.1}>
-        <ol className={`text-[11px] font-yan-body leading-relaxed space-y-1 ${dark ? "text-white/40" : "text-yan-navy/35"}`}>
+        <ol className={`list-decimal list-inside text-[11px] font-yan-body leading-relaxed space-y-1 ${dark ? "text-white/40" : "text-yan-navy/35"}`}>
           {stats.map((stat, i) => (
             <li key={`source-${stat.category}-${i}`}>
-              {i + 1}. {stat.source}, {stat.year} — {stat.geography}.{" "}
+              {stat.source}, {stat.year} — {stat.geography}.{" "}
               <a href={stat.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline">
                 Source
               </a>

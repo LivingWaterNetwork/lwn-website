@@ -22,8 +22,8 @@ export function EventsContent() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
-          message: "Event Interest: Requesting early access notification for the LWN Black Tie Gala — Winter 2026.",
-          subject: "Black Tie Gala Interest",
+          message: "Event Interest: Requesting early access notification for Headwaters, the Living Water Network Gala — Summer 2027.",
+          subject: "Headwaters Gala Interest",
         }),
       });
       if (!res.ok) throw new Error();
@@ -74,14 +74,14 @@ export function EventsContent() {
           >
             <span className="w-1.5 h-1.5 rounded-full bg-copper animate-pulse" />
             <span className="text-copper font-sans font-semibold text-xs uppercase tracking-[0.2em]">
-              Coming Winter 2026
+              Coming Summer 2027
             </span>
           </motion.div>
 
           <h1 className="font-serif text-5xl md:text-7xl font-semibold leading-[1.1] mb-6">
-            <RevealText text="The Living Water" delay={0.15} /><br />
-            <span className="italic text-spring">
-              <RevealText text="Network Gala" delay={0.35} />
+            <RevealText text="Headwaters" delay={0.15} /><br />
+            <span className="block italic text-spring text-3xl md:text-5xl mt-3">
+              <RevealText text="The Living Water Network Gala" delay={0.35} />
             </span>
           </h1>
 
@@ -153,7 +153,7 @@ export function EventsContent() {
               {
                 icon: "03",
                 title: "The Launch",
-                desc: "The official public launch of Living Water Network — including a preview of what's coming in 2027 and beyond.",
+                desc: "The official public launch of Living Water Network — including a preview of what's coming next.",
               },
             ].map(({ icon, title, desc }) => (
               <StaggerItem
@@ -169,9 +169,26 @@ export function EventsContent() {
         </div>
       </section>
 
-      {/* ── Divider quote ── */}
-      <section className="py-16 bg-navy text-white text-center">
+      {/* ── Why Headwaters + divider quote ── */}
+      <section className="py-20 bg-navy text-white text-center">
         <FadeInSection className="max-w-2xl mx-auto px-4">
+          <p className="text-copper font-sans font-extrabold text-xs uppercase tracking-[0.2em] mb-4">
+            The Name
+          </p>
+          <h2 className="font-serif text-3xl md:text-4xl font-semibold text-white leading-tight mb-6">
+            Why We Call It Headwaters
+          </h2>
+          <p className="text-white/70 font-sans text-base leading-relaxed mb-4">
+            Headwaters are where a river begins: small, hidden springs that gather into
+            something strong enough to carry life downstream. That is the work of Living
+            Water Network. We form leaders at the source, in their character, calling and
+            walk with God, so that what flows out of them reaches families, churches,
+            cities and nations.
+          </p>
+          <p className="text-white/70 font-sans text-base leading-relaxed mb-12">
+            This night is where that river goes public: the leaders, partners and
+            churches who have been gathering quietly, now flowing together as one movement.
+          </p>
           <blockquote className="font-serif text-2xl md:text-3xl italic text-white leading-relaxed">
             &ldquo;Rivers of living water will flow from within them.&rdquo;
           </blockquote>
@@ -267,7 +284,7 @@ export function EventsContent() {
         <FadeInSection className="max-w-xl mx-auto px-4">
           <p className="font-serif italic text-spring text-xl mb-2">Rooted in truth. Sent to lead.</p>
           <p className="text-white/50 font-sans text-sm mb-8">
-            Want to support the mission before the Gala?
+            Want to support the mission before Headwaters?
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/donate" className="btn-copper">

@@ -29,19 +29,19 @@ const tiers = [
   {
     amount: "$250",
     label: "Phase Builder",
-    covers: "A meaningful contribution toward one of three formation phases — moving a leader deeper into their 9-month journey. Includes one ticket to our annual Black Tie Gala.",
+    covers: "A meaningful contribution toward one of three formation phases — moving a leader deeper into their 9-month journey. Includes one ticket to Headwaters, our annual Black Tie Gala.",
     icon: "04",
   },
   {
     amount: "$500",
     label: "Missions Sender",
-    covers: "Helps fund international missions trip costs for one participant — going where Jesus goes. Includes one ticket to our annual Black Tie Gala.",
+    covers: "Helps fund international missions trip costs for one participant — going where Jesus goes. Includes one ticket to Headwaters, our annual Black Tie Gala.",
     icon: "05",
   },
   {
     amount: "$1,000+",
     label: "Scholarship Partner",
-    covers: "A major step toward a full Groundwork scholarship — the complete program is $3,000–$5,000 per leader for the full 9-month journey. Includes one ticket to our annual Black Tie Gala.",
+    covers: "A major step toward a full Groundwork scholarship — the complete program is $3,000–$5,000 per leader for the full 9-month journey. Includes one ticket to Headwaters, our annual Black Tie Gala.",
     icon: "06",
   },
 ];
@@ -67,7 +67,7 @@ const programs = [
   },
   {
     name: "Staffing, Operations & Development",
-    desc: "Full-time and part-time staff leading programs, partnerships, and the annual Gala — plus the infrastructure, insurance, and administration that keeps the network running sustainably.",
+    desc: "Full-time and part-time staff leading programs, partnerships, and Headwaters, our annual Gala — plus the infrastructure, insurance, and administration that keeps the network running sustainably.",
     pct: 28,
     color: "bg-[#445563]",
   },

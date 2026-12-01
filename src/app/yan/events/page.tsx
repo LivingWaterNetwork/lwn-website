@@ -24,7 +24,7 @@ export default function YanEventsGatewayPage() {
         pageSlug="events"
         eyebrow="Events"
         title="Gathering leaders, city by city."
-        intro="Roundtables, prayer gatherings, worship nights, service projects, and resource exchanges — every city builds its own rhythm of gathering. Find your city's calendar, starting with Atlanta's Fall 2026 Leaders Roundtable."
+        intro="Roundtables, prayer gatherings, worship nights, service projects, and resource exchanges — every city builds its own rhythm of gathering. Find your city's calendar, starting with Atlanta's Spring 2027 Leaders Roundtable."
         primaryCategory="loneliness"
       />
     </>
