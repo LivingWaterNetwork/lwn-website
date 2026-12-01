@@ -22,7 +22,7 @@ export function EventsContent() {
         body: JSON.stringify({
           name: form.name,
           email: form.email,
-          message: "Event Interest: Requesting early access notification for the LWN Black Tie Gala — Winter 2026.",
+          message: "Event Interest: Requesting early access notification for the LWN Black Tie Gala — Summer 2027.",
           subject: "Black Tie Gala Interest",
         }),
       });
@@ -74,7 +74,7 @@ export function EventsContent() {
           >
             <span className="w-1.5 h-1.5 rounded-full bg-copper animate-pulse" />
             <span className="text-copper font-sans font-semibold text-xs uppercase tracking-[0.2em]">
-              Coming Winter 2026
+              Coming Summer 2027
             </span>
           </motion.div>
 
@@ -153,7 +153,7 @@ export function EventsContent() {
               {
                 icon: "03",
                 title: "The Launch",
-                desc: "The official public launch of Living Water Network — including a preview of what's coming in 2027 and beyond.",
+                desc: "The official public launch of Living Water Network — including a preview of what's coming next.",
               },
             ].map(({ icon, title, desc }) => (
               <StaggerItem

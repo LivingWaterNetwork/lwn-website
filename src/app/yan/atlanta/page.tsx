@@ -18,7 +18,7 @@ const otherCities = getOtherCities("atlanta");
 
 export const metadata: Metadata = {
   ...canonical("/yan/atlanta"),
-  title: "YAN Atlanta | Young Adults Network Atlanta",
+  title: { absolute: "YAN Atlanta | Young Adults Network Atlanta" },
   description:
     "YAN Atlanta connects the young-adult ministries, groups, pastors, and leaders already serving metro Atlanta into one shared mission — the founding hub of the YAN network.",
   openGraph: {

@@ -312,7 +312,7 @@ export function PartnershipContent() {
           <StaggerChildren className="grid sm:grid-cols-3 gap-4 mb-12">
             {[
               { icon: "01", label: "150 Guests", desc: "CEOs, executive pastors, and high-influence Kingdom leaders — curated, not open-access" },
-              { icon: "02", label: "Black Tie", desc: "Atlanta-area ballroom venue — Winter 2026, formal atmosphere, professional production" },
+              { icon: "02", label: "Black Tie", desc: "Atlanta-area ballroom venue — Summer 2027, formal atmosphere, professional production" },
               { icon: "03", label: "Vision Night", desc: "Part celebration, part launch — this is the annual moment LWN casts vision and invites partners in" },
             ].map(({ icon, label, desc }) => (
               <StaggerItem key={label} className="bg-mist rounded-xl p-6 text-center">
@@ -404,7 +404,7 @@ export function PartnershipContent() {
               Sponsor the Gala
             </Link>
             <p className="mt-3 text-xs text-slate/50 font-sans">
-              Gala date and venue TBD — Winter 2026. Reach out to reserve your table early.
+              Gala date and venue TBD — Summer 2027. Reach out to reserve your table early.
             </p>
           </FadeInSection>
         </div>

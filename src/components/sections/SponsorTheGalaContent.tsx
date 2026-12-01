@@ -79,7 +79,7 @@ export function SponsorTheGalaContent() {
         </StaggerChildren>
         <FadeInSection>
           <p className="text-center mt-6 text-xs text-slate/50 font-sans max-w-2xl mx-auto">
-            Gala date and venue TBD — Winter 2026. Reach out below to reserve your table early.
+            Gala date and venue TBD — Summer 2027. Reach out below to reserve your table early.
           </p>
         </FadeInSection>
       </section>

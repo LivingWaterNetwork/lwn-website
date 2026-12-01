@@ -15,7 +15,7 @@ const otherCities = getOtherCities("los-angeles");
 
 export const metadata: Metadata = {
   ...canonical("/yan/los-angeles"),
-  title: "YAN Los Angeles | Young Adults Network LA",
+  title: { absolute: "YAN Los Angeles | Young Adults Network LA" },
   description:
     "YAN is coming to Los Angeles — connecting the young-adult ministries, groups, pastors, and leaders across LA into one shared mission.",
   openGraph: {
