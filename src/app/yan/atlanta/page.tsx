@@ -104,7 +104,7 @@ export default async function YanAtlantaPage() {
         </div>
       </section>
 
-      {/* Fall 2026 Leaders Roundtable */}
+      {/* Spring 2027 Leaders Roundtable */}
       <section className="relative py-20 sm:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <Image src="/images/yan/source/atlanta-skyline-night.jpg" alt="" fill className="object-cover" />
@@ -112,7 +112,7 @@ export default async function YanAtlantaPage() {
         </div>
         <div className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeInSection>
-            <p className="yan-eyebrow yan-eyebrow-dark mb-3">Fall 2026</p>
+            <p className="yan-eyebrow yan-eyebrow-dark mb-3">Spring 2027</p>
             <h2 className="yan-h2 text-white mb-4">{featuredEvent ? featuredEvent.title : "The YAN Leaders Roundtable"}</h2>
             <p className="yan-body text-white/70 mb-8 max-w-xl mx-auto">
               {featuredEvent?.summary ??

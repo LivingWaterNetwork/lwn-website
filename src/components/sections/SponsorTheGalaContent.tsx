@@ -50,7 +50,7 @@ export function SponsorTheGalaContent() {
       <section className="py-24 bg-navy text-white text-center">
         <div className="max-w-3xl mx-auto px-4">
           <FadeInSection>
-            <p className="section-label text-spring mb-4">The Annual Black Tie Gala</p>
+            <p className="section-label text-spring mb-4">Headwaters · The Annual Black Tie Gala</p>
           </FadeInSection>
           <h1 className="font-serif text-4xl md:text-5xl font-semibold leading-tight mb-6">
             <RevealText text="Help Us Build the Room" />
@@ -79,14 +79,14 @@ export function SponsorTheGalaContent() {
         </StaggerChildren>
         <FadeInSection>
           <p className="text-center mt-6 text-xs text-slate/50 font-sans max-w-2xl mx-auto">
-            Gala date and venue TBD — Summer 2027. Reach out below to reserve your table early.
+            Headwaters date and venue TBD — Summer 2027. Reach out below to reserve your table early.
           </p>
         </FadeInSection>
       </section>
 
       <section className="py-16 bg-mist">
         <div className="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading className="mb-8" label="Reserve Your Table" heading="Sponsor the Gala" />
+          <SectionHeading className="mb-8" label="Reserve Your Table" heading="Sponsor Headwaters" />
           <FadeInSection>
             <InquiryForm
               endpoint="/api/partnership/gala"

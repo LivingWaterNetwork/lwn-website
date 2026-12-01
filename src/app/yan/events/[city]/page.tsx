@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: { city: string } })
     title: `Events — ${city.name}`,
     description:
       city.slug === "atlanta"
-        ? "The Fall 2026 YAN Leaders Roundtable and future gatherings for Atlanta's young-adult ministry leaders."
+        ? "The Spring 2027 YAN Leaders Roundtable and future gatherings for Atlanta's young-adult ministry leaders."
         : `YAN ${city.name} doesn't have a calendar yet — register your interest to hear first when gatherings launch.`,
   };
 }
@@ -166,7 +166,7 @@ export default async function YanEventsCityPage({ params }: { params: { city: st
           <h1 className="yan-h1 text-white mb-4">Gathering Atlanta&apos;s leaders.</h1>
           <p className="yan-body text-white/70 max-w-xl mx-auto">
             Roundtables, prayer gatherings, worship nights, service projects, and resource
-            exchanges — starting with the Fall 2026 Leaders Roundtable.
+            exchanges — starting with the Spring 2027 Leaders Roundtable.
           </p>
         </div>
       </section>
@@ -181,7 +181,7 @@ export default async function YanEventsCityPage({ params }: { params: { city: st
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           {upcoming.length === 0 ? (
             <YanEmptyState
-              eyebrow="Fall 2026"
+              eyebrow="Spring 2027"
               title="The Leaders Roundtable is coming."
               body="The exact date, venue, and capacity are still being finalized. Register your interest now and be first to know when details are confirmed."
               ctaHref="/yan/join?path=roundtable-interest"

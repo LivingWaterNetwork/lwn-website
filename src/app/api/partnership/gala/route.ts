@@ -34,7 +34,7 @@ export async function POST(req: NextRequest) {
 
     try {
       await sendNotificationEmail({
-        subject: `Gala Sponsorship Inquiry — ${name} (${sponsorshipLevel ?? "level TBD"})`,
+        subject: `Headwaters Gala Sponsorship Inquiry — ${name} (${sponsorshipLevel ?? "level TBD"})`,
         text: `
 New Gala sponsorship inquiry received:
 
