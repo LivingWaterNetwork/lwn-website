@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
     { path: "/events", priority: 0.6, changeFrequency: "weekly" },
+    { path: "/events/headwaters", priority: 0.6, changeFrequency: "monthly" },
     ...visiblePartnerEvents()
       .filter((event) => event.kind !== "retreat" || event.launchStatus === "open")
       .map((event) => ({

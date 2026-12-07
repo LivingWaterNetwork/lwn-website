@@ -15,14 +15,17 @@ async function noMalchutLinks(page: Page) {
   await expect(page.getByText(/organizer packages|see their full menu|hosted by malchut/i)).toHaveCount(0);
 }
 
-test("events index shows both pages and keeps the gala", async ({ page }) => {
+test("events hub welcomes visitors and links to the event pages", async ({ page }) => {
   await page.goto("/events");
-  await expect(page.getByRole("heading", { name: "Upcoming events", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /There[’']s a place for you here/, level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore upcoming events" })).toHaveAttribute("href", "#upcoming-events");
   await expect(page.getByText(/Co-hosted by Living Water Network and Malchut Impact Collective/).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Men’s Brunch at Fogo de Chão Buckhead/ })).toHaveAttribute("href", BRUNCH);
   await expect(page.getByRole("link", { name: /Men’s Cabin Retreat/ })).toHaveCount(RETREAT_ON ? 1 : 0);
   await expect(page.locator(`a[href="${RETREAT}"]`)).toHaveCount(RETREAT_ON ? 1 : 0);
-  await expect(page.getByRole("heading", { name: /^Headwaters/ })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Headwaters", level: 2 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Explore Headwaters" })).toHaveAttribute("href", "/events/headwaters");
+  await expect(page.locator("#notify")).toHaveAttribute("href", "/events/headwaters#notify");
   await noHorizontalOverflow(page);
   await noMalchutLinks(page);
 });
@@ -158,4 +161,27 @@ test.describe("Men’s Cabin Retreat (blocked from public launch; flag-on runs o
 test("an unrelated events slug returns not found", async ({ page }) => {
   const response = await page.goto("/events/no-such-partner-event");
   expect(response?.status()).toBe(404);
+});
+
+test("Headwaters stands on its own and the interest form keeps its existing delivery path", async ({ page }) => {
+  await page.route("**/api/contact", async (route) => {
+    const payload = route.request().postDataJSON();
+    expect(payload.email).toBe("gala-test@example.com");
+    expect(payload.subject).toBe("Headwaters Gala Interest");
+    await route.fulfill({ json: { ok: true } });
+  });
+  await page.goto("/events");
+  await page.getByRole("link", { name: "Explore Headwaters" }).click();
+  await expect(page).toHaveURL(/\/events\/headwaters$/);
+  await expect(page.getByRole("heading", { name: /Headwaters.*Living Water Network Gala/, level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: /All events/ })).toHaveAttribute("href", "/events");
+  await expect(page.getByText("This is not a ticket, invitation, or reservation.", { exact: false })).toBeVisible();
+  // Let React hydrate before typing, otherwise controlled inputs reset.
+  await page.waitForLoadState("networkidle");
+  await page.getByLabel("Full Name").fill("Gala Test");
+  await page.getByLabel("Email Address").fill("gala-test@example.com");
+  await expect(page.getByLabel("Email Address")).toHaveValue("gala-test@example.com");
+  await page.getByRole("button", { name: "Get Gala Updates" }).click();
+  await expect(page.getByRole("heading", { name: "We received your request." })).toBeVisible();
+  await noHorizontalOverflow(page);
 });

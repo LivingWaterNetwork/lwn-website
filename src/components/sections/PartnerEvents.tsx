@@ -13,15 +13,15 @@ import {
 export function PartnerEventsIndex() {
   const showRetreat = isRetreatPublic();
   return (
-    <section aria-labelledby="partner-events-heading" className="bg-mist px-4 pb-16 pt-12 sm:px-6 md:pb-20 md:pt-16">
+    <section id="upcoming-events" aria-labelledby="partner-events-heading" className="scroll-mt-20 bg-mist px-4 pb-16 pt-12 sm:px-6 md:pb-20 md:pt-16">
       <div className="mx-auto max-w-6xl">
-        <p className="section-label !text-deep-sea">Living Water Network Events</p>
-        <h1 id="partner-events-heading" className="section-heading mt-3">
+        <p className="section-label !text-deep-sea">Gather with us</p>
+        <h2 id="partner-events-heading" className="section-heading mt-3">
           Upcoming events
-        </h1>
-        <h2 className="mt-6 text-2xl font-semibold">The Masculine Journey</h2>
+        </h2>
+        <p className="mt-6 text-2xl font-semibold">The Masculine Journey</p>
         <p className="section-subheading">
-          Two ways to make room for honest conversation about faith, family and leadership. {COHOST_LINE}.
+          A series for honest conversation about faith, family and leadership. {COHOST_LINE}.
         </p>
 
         <div className={`mt-8 grid gap-6 ${showRetreat ? "md:grid-cols-2" : ""}`}>

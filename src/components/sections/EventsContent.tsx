@@ -74,16 +74,16 @@ export function EventsContent() {
           >
             <span className="w-1.5 h-1.5 rounded-full bg-copper animate-pulse" />
             <span className="text-copper font-sans font-semibold text-xs uppercase tracking-[0.2em]">
-              Coming Summer 2027
+              Planned for Summer 2027
             </span>
           </motion.div>
 
-          <h2 className="font-serif text-5xl md:text-7xl font-semibold leading-[1.1] mb-6">
+          <h1 className="font-serif text-5xl md:text-7xl font-semibold leading-[1.1] mb-6">
             <RevealText text="Headwaters" delay={0.15} /><br />
             <span className="block italic text-spring text-3xl md:text-5xl mt-3">
               <RevealText text="The Living Water Network Gala" delay={0.35} />
             </span>
-          </h2>
+          </h1>
 
           <motion.p
             className="text-white/60 font-sans text-xs uppercase tracking-[0.3em] mb-8"
@@ -112,7 +112,7 @@ export function EventsContent() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 1.2 }}
           >
-            Request Early Access
+            Get Gala Updates
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
@@ -199,12 +199,12 @@ export function EventsContent() {
       </section>
 
       {/* ── Interest form ── */}
-      <section id="notify" className="py-20 bg-[#060F1A] text-white">
+      <section id="notify" className="scroll-mt-20 py-20 bg-[#060F1A] text-white">
         <div className="max-w-lg mx-auto px-4 sm:px-6">
           <SectionHeading
-            label="Reserve Your Spot"
-            heading="Request Early Access"
-            subheading="Seating is limited and by invitation. Leave your information and our team will be in touch with event details as they are confirmed."
+            label="Stay in the Loop"
+            heading="Get Gala Updates"
+            subheading="Leave your name and email for updates as details are confirmed. This is not a ticket, invitation, or reservation."
             labelClassName="text-copper font-sans font-extrabold text-xs uppercase tracking-[0.2em] mb-4"
             headingClassName="font-serif text-4xl font-semibold text-white mb-3"
             subheadingClassName="text-white/50 font-sans text-sm leading-relaxed"
@@ -214,7 +214,7 @@ export function EventsContent() {
           {status === "success" ? (
             <FadeInSection className="text-center py-12 bg-white/5 border border-white/10 rounded-2xl">
 
-              <h3 className="font-serif text-2xl text-white font-semibold mb-2">You&apos;re on the list.</h3>
+              <h3 className="font-serif text-2xl text-white font-semibold mb-2">We received your request.</h3>
               <p className="text-white/50 font-sans text-sm">
                 We&apos;ll reach out as event details are confirmed. Thank you for your interest.
               </p>
@@ -226,11 +226,13 @@ export function EventsContent() {
                 className="space-y-4 bg-white/5 border border-white/10 rounded-2xl p-8"
               >
                 <div>
-                  <label className="block text-xs font-semibold font-sans text-white/60 uppercase tracking-widest mb-2">
+                  <label htmlFor="gala-name" className="block text-xs font-semibold font-sans text-white/60 uppercase tracking-widest mb-2">
                     Full Name
                   </label>
                   <input
+                    id="gala-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -239,11 +241,13 @@ export function EventsContent() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold font-sans text-white/60 uppercase tracking-widest mb-2">
+                  <label htmlFor="gala-email" className="block text-xs font-semibold font-sans text-white/60 uppercase tracking-widest mb-2">
                     Email Address
                   </label>
                   <input
+                    id="gala-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
@@ -267,7 +271,7 @@ export function EventsContent() {
                   disabled={status === "loading"}
                   className="w-full bg-copper hover:bg-copper-light disabled:opacity-60 text-white font-semibold font-sans text-sm py-3.5 rounded-md transition-colors tracking-wide mt-2"
                 >
-                  {status === "loading" ? "Submitting…" : "Request Early Access"}
+                  {status === "loading" ? "Submitting…" : "Get Gala Updates"}
                 </button>
               </form>
             </FadeInSection>
