@@ -122,11 +122,11 @@ export function EventGallery({
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-center justify-between gap-4">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <p aria-live="polite" className={`text-sm font-semibold tabular-nums ${t.cap}`}>
           {index + 1} / {images.length}
         </p>
-        <div className="flex items-center gap-1" role="group" aria-label="Choose a photo">
+        <div className="order-last flex w-full items-center justify-center gap-1 min-[400px]:order-none min-[400px]:w-auto" role="group" aria-label="Choose a photo">
           {images.map((image, i) => (
             <button
               key={image.src}
