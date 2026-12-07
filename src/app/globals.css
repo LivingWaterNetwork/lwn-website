@@ -96,6 +96,41 @@
 }
 
 @layer utilities {
+
+  /* Event pages: entrance motion is decoration only. Content is fully visible
+     without it, and it is disabled for visitors who prefer reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    .ev-rise {
+      animation: fade-in-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: var(--ev-delay, 0ms);
+    }
+    .ev-drift {
+      animation: ev-drift 28s ease-in-out infinite alternate;
+    }
+    .ev-twinkle {
+      animation: ev-twinkle 5s ease-in-out infinite;
+      animation-delay: var(--ev-delay, 0ms);
+    }
+    .ev-flicker {
+      animation: ev-flicker 3.6s ease-in-out infinite;
+    }
+  }
+
+  @keyframes ev-drift {
+    from { transform: scale(1.04) translate3d(0, 0, 0); }
+    to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+  }
+
+  @keyframes ev-twinkle {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 0.95; }
+  }
+
+  @keyframes ev-flicker {
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    40% { opacity: 1; transform: scale(1.06); }
+    70% { opacity: 0.78; transform: scale(0.97); }
+  }
   @keyframes ripple-pulse {
     0%, 100% {
       transform: scale(1);

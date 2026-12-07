@@ -78,12 +78,12 @@ export function EventsContent() {
             </span>
           </motion.div>
 
-          <h1 className="font-serif text-5xl md:text-7xl font-semibold leading-[1.1] mb-6">
+          <h2 className="font-serif text-5xl md:text-7xl font-semibold leading-[1.1] mb-6">
             <RevealText text="Headwaters" delay={0.15} /><br />
             <span className="block italic text-spring text-3xl md:text-5xl mt-3">
               <RevealText text="The Living Water Network Gala" delay={0.35} />
             </span>
-          </h1>
+          </h2>
 
           <motion.p
             className="text-white/60 font-sans text-xs uppercase tracking-[0.3em] mb-8"

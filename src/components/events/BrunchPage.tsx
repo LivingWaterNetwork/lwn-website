@@ -1,0 +1,353 @@
+import Image from "next/image";
+import Link from "next/link";
+import { CoHostLockup } from "@/components/events/CoHostLockup";
+import { EventGallery } from "@/components/events/EventGallery";
+import { StickyTicketBar } from "@/components/events/StickyTicketBar";
+import {
+  type BrunchEvent,
+  EVENTS_CONTACT_EMAIL,
+  formatUSD,
+} from "@/lib/partner-events";
+
+const CTA =
+  "inline-flex min-h-12 items-center justify-center rounded-md bg-[#e8a33d] px-6 py-3 text-base font-bold text-[#2a1608] shadow-lg shadow-black/30 transition hover:bg-[#f2b455] focus-visible:ring-[#e8a33d] focus-visible:ring-offset-[#1a100b]";
+
+function StepLabel({ n, children }: { n: string; children: string }) {
+  return (
+    <p className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em]">
+      <span aria-hidden="true" className="font-serif text-2xl font-semibold tracking-normal">
+        {n}
+      </span>
+      <span>{children}</span>
+    </p>
+  );
+}
+
+export function BrunchPage({ event }: { event: BrunchEvent }) {
+  const [table, ...upgrades] = event.tickets;
+  const luma = event.lumaUrl;
+
+  return (
+    <div data-event-page="brunch" className="bg-[#f6ecdc] pb-20 text-[#2b1a10] md:pb-0">
+      <StickyTicketBar
+        href={luma}
+        label="Reserve a seat"
+        detail={`Brunch · from ${formatUSD(event.priceFrom)}`}
+        heroId="brunch-hero"
+        endId="tickets"
+        theme="amber"
+      />
+
+      {/* ───────────── HERO ───────────── */}
+      <section id="brunch-hero" aria-labelledby="brunch-title" className="relative isolate overflow-hidden bg-[#1a100b] text-[#fbf3e4]">
+        <Image
+          src={event.hero.src}
+          alt=""
+          fill
+          priority
+          quality={70}
+          sizes="100vw"
+          className="ev-drift -z-20 object-cover"
+          style={{ objectPosition: event.hero.position }}
+        />
+        {/* Readable overlay: strong at the bottom where the type sits, lighter at the top so the fire shows. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a100b] via-[#1a100b]/80 to-[#1a100b]/30 md:bg-gradient-to-r md:from-[#1a100b] md:via-[#1a100b]/75 md:to-[#1a100b]/20" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_20%,rgba(232,163,61,0.28),transparent_55%)]" />
+
+        <div className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-5 pb-10 pt-8 sm:px-6 md:min-h-[640px] md:pb-16">
+          <Link href="/events" className="ev-rise inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d9a6] underline-offset-4 hover:underline">
+            <span aria-hidden="true" className="mr-2">←</span> All events
+          </Link>
+
+          <div className="mt-auto max-w-3xl pt-8 md:pt-16">
+            <div className="ev-rise" style={{ "--ev-delay": "60ms" } as React.CSSProperties}>
+              <CoHostLockup tone="dark" />
+            </div>
+            <p className="ev-rise mt-6 text-xs font-extrabold uppercase tracking-[0.22em] text-[#f3c06a]" style={{ "--ev-delay": "120ms" } as React.CSSProperties}>
+              The Masculine Journey
+            </p>
+            <h1 id="brunch-title" className="ev-rise mt-2 text-[2.7rem] font-semibold leading-[1.02] sm:text-6xl md:text-7xl" style={{ "--ev-delay": "180ms" } as React.CSSProperties}>
+              Men’s Brunch
+              <span className="mt-1 block font-serif text-xl font-normal italic text-[#f3d9a6] sm:mt-2 sm:text-3xl md:text-4xl">
+                at {event.venue} {event.neighborhood.split(",")[0]}
+              </span>
+            </h1>
+
+            <p className="ev-rise mt-5 inline-flex items-center gap-2 rounded-full bg-[#e8a33d] px-4 py-2 text-sm font-extrabold text-[#2a1608]" style={{ "--ev-delay": "260ms" } as React.CSSProperties}>
+              <span aria-hidden="true">🔥</span> Brazilian churrasco included with every ticket
+            </p>
+
+
+            <p className="ev-rise mt-4 text-base font-semibold sm:hidden" style={{ "--ev-delay": "300ms" } as React.CSSProperties}>
+              <time dateTime={event.dateTime}>Sat, Jan 16, 2027</time> · 11:30 a.m. · Buckhead
+            </p>
+
+            <div className="ev-rise mt-4 sm:mt-7 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--ev-delay": "380ms" } as React.CSSProperties}>
+              <a href={luma} rel="noopener" className={CTA}>
+                Reserve your seat · from {formatUSD(event.priceFrom)}
+              </a>
+              <a href="#fogo" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#f3d9a6] underline underline-offset-4">
+                What’s on the table ↓
+              </a>
+            </div>
+
+            <dl className="ev-rise mt-8 hidden grid-cols-4 gap-x-6 border-t border-[#fbf3e4]/25 pt-5 sm:grid" style={{ "--ev-delay": "320ms" } as React.CSSProperties}>
+              {[
+                ["Date", <time key="d" dateTime={event.dateTime}>Sat, Jan 16, 2027</time>],
+                ["Time", "11:30 a.m.–2:00 p.m."],
+                ["Where", event.neighborhood],
+                ["Tickets", `From ${formatUSD(event.priceFrom)}`],
+              ].map(([k, v]) => (
+                <div key={String(k)}>
+                  <dt className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#f3d9a6]">{k}</dt>
+                  <dd className="mt-1 text-base font-semibold">{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── 01 ARRIVAL ───────────── */}
+      <section aria-labelledby="arrival-heading" className="px-5 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[0.8fr_1fr] md:gap-16">
+          <figure className="relative mx-auto w-full max-w-sm md:max-w-none">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-xl bg-[#1a100b]">
+              <Image
+                src={event.arrival.src}
+                alt={event.arrival.alt}
+                fill
+                sizes="(min-width: 768px) 40vw, 90vw"
+                className="origin-[62%_18%] scale-[1.45] object-cover"
+                style={{ objectPosition: event.arrival.position }}
+              />
+            </div>
+            <figcaption className="mt-2 text-sm text-[#6b4a33]">Illustrative: {event.arrival.caption.toLowerCase()}.</figcaption>
+          </figure>
+          <div className="text-[#8a4b12]">
+            <StepLabel n="01">Arrival</StepLabel>
+            <h2 id="arrival-heading" className="mt-4 font-serif text-4xl font-semibold leading-tight text-[#2b1a10] md:text-5xl">
+              Come as you are. A seat is waiting.
+            </h2>
+            <p className="mt-5 max-w-prose text-lg leading-relaxed text-[#4a3321]">
+              Park, walk in, and find your place at a long table. Come on your own or bring a friend; either way you’ll sit with men who showed up for the same reason you did.
+            </p>
+            <dl className="mt-7 grid gap-5 border-t border-[#2b1a10]/15 pt-6 sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#8a4b12]">When</dt>
+                <dd className="mt-1 font-semibold text-[#2b1a10]">{event.dateLabel}</dd>
+                <dd className="text-[#4a3321]">{event.timeLabel}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#8a4b12]">Where</dt>
+                <dd className="mt-1 font-semibold text-[#2b1a10]">{event.venue} {event.neighborhood.split(",")[0]}</dd>
+                <dd className="text-[#4a3321]">{event.address}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── 02 FOGO DINING ───────────── */}
+      <section id="fogo" aria-labelledby="fogo-heading" className="scroll-mt-4 bg-[#1f130c] px-5 py-16 text-[#fbf3e4] sm:px-6 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-[#f3c06a]">
+            <StepLabel n="02">Fogo de Chão Buckhead</StepLabel>
+          </div>
+          <div className="mt-4 grid gap-6 md:grid-cols-12 md:gap-8">
+            <h2 id="fogo-heading" className="font-serif text-4xl font-semibold leading-[1.05] md:col-span-7 md:text-6xl">
+              Brazilian churrasco, <em className="text-[#f3c06a]">carved at the table.</em>
+            </h2>
+            <p className="self-end text-lg leading-relaxed text-[#fbf3e4]/90 md:col-span-5">
+              This isn’t a ticket to a talk with a meal on the side. The churrasco brunch at Fogo de Chão is part of every ticket, and the table is where the conversation happens.
+            </p>
+          </div>
+
+          {/* Editorial mosaic: one large, two supporting, text woven in. */}
+          <div className="mt-10 grid gap-4 md:grid-cols-12 md:gap-6">
+            <figure className="relative md:col-span-7 md:row-span-2">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl md:aspect-auto md:h-full md:min-h-[480px]">
+                <Image src={event.dining.large.src} alt={event.dining.large.alt} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" style={{ objectPosition: event.dining.large.position }} />
+                <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
+                <figcaption className="absolute bottom-3 left-4 text-sm font-semibold">{event.dining.large.caption}</figcaption>
+              </div>
+            </figure>
+
+            <div className="rounded-xl bg-[#2c1b10] p-6 md:col-span-5">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#f3c06a]">Included with every ticket</p>
+              <ul className="mt-4 space-y-3 text-[17px] leading-snug">
+                {[
+                  "Brazilian churrasco brunch at Fogo de Chão Buckhead",
+                  "A guided conversation at the table",
+                  "A digital reflection guide and community access",
+                ].map((x) => (
+                  <li key={x} className="flex gap-3">
+                    <span aria-hidden="true" className="mt-0.5 text-[#e8a33d]">✓</span>
+                    <span>{x}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 border-t border-[#fbf3e4]/15 pt-4 text-sm leading-relaxed text-[#fbf3e4]/85">
+                Allergies or dietary needs? Tell us when you register, or write to{" "}
+                <a className="font-semibold text-[#f3c06a] underline underline-offset-2" href={`mailto:${EVENTS_CONTACT_EMAIL}?subject=Men%E2%80%99s%20Brunch%20dietary%20question`}>
+                  {EVENTS_CONTACT_EMAIL}
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 md:col-span-5 md:gap-6">
+              {[event.dining.detail, event.dining.plate].map((im) => (
+                <figure key={im.src}>
+                  <div className="relative aspect-square overflow-hidden rounded-xl">
+                    <Image src={im.src} alt={im.alt} fill sizes="(min-width: 768px) 20vw, 45vw" className="object-cover" style={{ objectPosition: im.position }} />
+                  </div>
+                  <figcaption className="mt-2 text-sm text-[#fbf3e4]/85">{im.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+          <p className="mt-6 text-sm text-[#fbf3e4]/75">
+            Photos are illustrative references of the restaurant and its food. They are not a guarantee of the exact room or menu.
+          </p>
+        </div>
+      </section>
+
+      {/* ───────────── 03 CONVERSATION ───────────── */}
+      <section aria-labelledby="talk-heading" className="px-5 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-[#8a4b12]">
+            <StepLabel n="03">The conversation</StepLabel>
+          </div>
+          <div className="mt-4 grid gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-16">
+            <div>
+              <h2 id="talk-heading" className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
+                What we’ll talk about
+              </h2>
+              <p className="mt-4 max-w-prose text-lg leading-relaxed text-[#4a3321]">
+                A guided conversation about faith, family and leadership. No performance, no pressure to say more than you’re ready to.
+              </p>
+              <ol className="mt-8 divide-y divide-[#2b1a10]/15 border-y border-[#2b1a10]/15">
+                {event.topics.map((t, i) => (
+                  <li key={t.title} className="grid grid-cols-[3rem_1fr] gap-4 py-6">
+                    <span aria-hidden="true" className="font-serif text-4xl font-semibold leading-none text-[#c8761c]">
+                      {i + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-serif text-2xl font-semibold">{t.title}</h3>
+                      <p className="mt-1 leading-relaxed text-[#4a3321]">{t.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <figure className="md:pt-14">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#1a100b]">
+                <Image src={event.room.src} alt={event.room.alt} fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" style={{ objectPosition: event.room.position }} />
+              </div>
+              <figcaption className="mt-2 text-sm text-[#6b4a33]">Illustrative: {event.room.caption.toLowerCase()}.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Swipeable gallery */}
+      <section aria-labelledby="gallery-heading" className="bg-[#1a100b] px-5 py-14 text-[#fbf3e4] sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <h2 id="gallery-heading" className="font-serif text-3xl font-semibold md:text-4xl">Around the table</h2>
+          <p className="mt-2 max-w-2xl text-[#fbf3e4]/85">Swipe through reference photos of the restaurant and its food. Illustrative only, not photos from the event.</p>
+          <div className="mt-6">
+            <EventGallery images={event.gallery} tone="amber" label="Reference photos of Fogo de Chão" />
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────── 04 CHOOSE YOUR SEAT ───────────── */}
+      <section id="tickets" aria-labelledby="tickets-heading" className="scroll-mt-4 px-5 py-16 sm:px-6 md:py-24">
+        <div className="mx-auto max-w-6xl">
+          <div className="text-[#8a4b12]">
+            <StepLabel n="04">Choose your seat</StepLabel>
+          </div>
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="tickets-heading" className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
+              Three ways to take a seat
+            </h2>
+            <p className="max-w-sm text-[#4a3321]">You’ll pick your ticket and check out on Luma. Every ticket includes the churrasco brunch.</p>
+          </div>
+
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_1fr_1fr]">
+            {[table, ...upgrades].map((t, i) => {
+              const featured = i === 0;
+              return (
+                <article
+                  key={t.name}
+                  className={`flex flex-col rounded-2xl p-6 sm:p-7 ${featured ? "bg-[#1f130c] text-[#fbf3e4] ring-2 ring-[#e8a33d]" : "border border-[#2b1a10]/20 bg-[#fffaf0] text-[#2b1a10]"}`}
+                >
+                  <p className={`text-xs font-extrabold uppercase tracking-[0.18em] ${featured ? "text-[#f3c06a]" : "text-[#8a4b12]"}`}>
+                    {featured ? "Most popular · the brunch" : i === 1 ? "Beyond brunch" : "Closest seat"}
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl font-semibold leading-tight">{t.name}</h3>
+                  <p className={`mt-1 ${featured ? "text-[#fbf3e4]/85" : "text-[#4a3321]"}`}>{t.tagline}</p>
+                  <p className="mt-5 font-serif text-6xl font-semibold leading-none tabular-nums">{formatUSD(t.price)}</p>
+
+                  <details className="group mt-5 flex-1" open>
+                    <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold ${featured ? "border-[#fbf3e4]/20" : "border-[#2b1a10]/15"}`}>
+                      <span>What’s included</span>
+                      <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <ul className="mt-2 space-y-2 text-[15px] leading-snug">
+                      {t.inheritsFrom && (
+                        <li className="font-semibold">Everything in {t.inheritsFrom}, plus:</li>
+                      )}
+                      {t.includes.map((x) => (
+                        <li key={x} className="flex gap-2">
+                          <span aria-hidden="true" className={featured ? "text-[#e8a33d]" : "text-[#8a4b12]"}>✓</span>
+                          <span>{x}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+
+                  <a
+                    href={luma}
+                    rel="noopener"
+                    aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`}
+                    className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-3 text-base font-bold transition ${featured ? "bg-[#e8a33d] text-[#2a1608] hover:bg-[#f2b455]" : "bg-[#2b1a10] text-[#fbf3e4] hover:bg-[#42291a]"}`}
+                  >
+                    {featured ? "Reserve your seat" : `Choose ${t.short}`} →
+                  </a>
+                </article>
+              );
+            })}
+          </div>
+          <p className="mt-5 text-sm text-[#6b4a33]">Availability and checkout are handled on Luma, the same place for all three tickets.</p>
+        </div>
+      </section>
+
+      {/* ───────────── FAQ ───────────── */}
+      <section aria-labelledby="faq-heading" className="border-t border-[#2b1a10]/15 px-5 py-14 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-3xl">
+          <h2 id="faq-heading" className="font-serif text-3xl font-semibold md:text-4xl">Good to know</h2>
+          <div className="mt-6 divide-y divide-[#2b1a10]/15 border-y border-[#2b1a10]/15">
+            {[
+              ["Who is hosting?", "Living Water Network and Malchut Impact Collective are co-hosting, as equal partners."],
+              ["What’s included in every ticket?", "Brazilian churrasco brunch at Fogo de Chão Buckhead, a guided table conversation, a digital reflection guide and community access."],
+              ["When and where?", `${event.dateLabel}, ${event.timeLabel}, at ${event.venue} ${event.neighborhood.split(",")[0]}, ${event.address}.`],
+              ["Can I come without a group?", "Yes. Come alone or bring a friend. You’ll be seated with other men either way."],
+              ["I have a dietary need.", `Note it when you register on Luma, or email ${EVENTS_CONTACT_EMAIL} as early as you can.`],
+              ["Something else?", `Write to ${EVENTS_CONTACT_EMAIL} and the Living Water Network team will answer.`],
+            ].map(([q, a]) => (
+              <details key={q} className="group">
+                <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 text-lg font-semibold">
+                  {q}
+                  <span aria-hidden="true" className="text-[#8a4b12] transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <p className="pb-4 leading-relaxed text-[#4a3321]">{a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

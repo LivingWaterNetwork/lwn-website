@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
+import { partnerEventPath, visiblePartnerEvents } from "@/lib/partner-events";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lwnetwork.org";
 
@@ -19,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/faq", priority: 0.8, changeFrequency: "monthly" },
     { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
     { path: "/events", priority: 0.6, changeFrequency: "weekly" },
+    ...visiblePartnerEvents()
+      .filter((event) => event.kind !== "retreat" || event.launchStatus === "open")
+      .map((event) => ({
+      path: partnerEventPath(event),
+      priority: 0.6,
+      changeFrequency: "weekly" as const,
+    })),
     { path: "/partnership", priority: 0.7, changeFrequency: "monthly" },
     { path: "/partnership/inquire", priority: 0.5, changeFrequency: "monthly" },
     { path: "/partnership/multi-year-pledge", priority: 0.5, changeFrequency: "monthly" },

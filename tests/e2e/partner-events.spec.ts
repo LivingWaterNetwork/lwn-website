@@ -1,0 +1,141 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const BRUNCH = "/events/the-masculine-journey-mens-brunch";
+const RETREAT = "/events/the-masculine-journey-cabin-retreat";
+
+async function noHorizontalOverflow(page: Page) {
+  const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
+  expect(sw).toBeLessThanOrEqual(iw);
+}
+
+async function noMalchutLinks(page: Page) {
+  await expect(page.locator('a[href*="malchut"]')).toHaveCount(0);
+  await expect(page.getByText(/organizer packages|see their full menu|hosted by malchut/i)).toHaveCount(0);
+}
+
+test("events index shows both pages and keeps the gala", async ({ page }) => {
+  await page.goto("/events");
+  await expect(page.getByRole("heading", { name: "Upcoming events", level: 1 })).toBeVisible();
+  await expect(page.getByText(/Co-hosted by Living Water Network and Malchut Impact Collective/).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Men’s Brunch at Fogo de Chão Buckhead/ })).toHaveAttribute("href", BRUNCH);
+  await expect(page.getByRole("link", { name: /Men’s Cabin Retreat/ })).toHaveAttribute("href", RETREAT);
+  await expect(page.getByRole("heading", { name: /^Headwaters/ })).toBeAttached();
+  await noHorizontalOverflow(page);
+  await noMalchutLinks(page);
+});
+
+test.describe("Men’s Brunch", () => {
+  test("identifies the event, both hosts, what’s included and the one ticket path", async ({ page }) => {
+    await page.goto(BRUNCH);
+    await expect(page.getByRole("heading", { name: /Men’s Brunch/, level: 1 })).toBeVisible();
+    const hero = page.locator("#brunch-hero");
+    await expect(hero.getByText("Co-hosted by")).toBeVisible();
+    await expect(hero.getByText("Living Water Network", { exact: true })).toBeVisible();
+    await expect(hero.getByText("Malchut Impact Collective", { exact: true })).toBeVisible();
+    await expect(hero.getByText(/Brazilian churrasco included with every ticket/)).toBeVisible();
+    await expect(hero.getByText(/Jan 16, 2027/).locator("visible=true").first()).toBeVisible();
+    await expect(hero.getByText(/Buckhead/).locator("visible=true").first()).toBeVisible();
+    await expect(hero.getByText(/11:30 a\.m\./).locator("visible=true").first()).toBeVisible();
+    // The ticket action is in view without scrolling.
+    const cta = hero.getByRole("link", { name: /Reserve your seat · from \$85/ });
+    await expect(cta).toBeInViewport();
+    // Every ticket link goes to the same signed-out public Luma page.
+    const hrefs = await page.locator('a[href*="luma.com"]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    expect(hrefs.length).toBeGreaterThanOrEqual(4);
+    expect(new Set(hrefs)).toEqual(new Set(["https://luma.com/ba95rg79"]));
+    await expect(page.locator("[data-event-page] form, [data-event-page] iframe")).toHaveCount(0);
+    for (const price of ["$85", "$149", "$249"]) await expect(page.locator("#tickets").getByText(price, { exact: true })).toBeVisible();
+    await expect(page.getByText(/approval/i)).toHaveCount(0);
+    await noMalchutLinks(page);
+    await noHorizontalOverflow(page);
+  });
+
+  test("gallery works by button, dots and keyboard", async ({ page }) => {
+    await page.goto(BRUNCH);
+    const g = page.getByRole("region", { name: "Reference photos of Fogo de Chão" });
+    await g.scrollIntoViewIfNeeded();
+    await expect(g.getByText("1 / 6")).toBeVisible();
+    await g.getByRole("button", { name: "Next photo" }).click();
+    await expect(g.getByText("2 / 6")).toBeVisible();
+    await g.getByRole("list").focus();
+    await page.keyboard.press("End");
+    await expect(g.getByText("6 / 6")).toBeVisible();
+    await page.keyboard.press("Home");
+    await expect(g.getByText("1 / 6")).toBeVisible();
+  });
+
+  test("all images load", async ({ page }) => {
+    await page.goto(BRUNCH);
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+    });
+    await page.waitForLoadState("networkidle");
+    const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.currentSrc || i.src));
+    expect(broken).toEqual([]);
+  });
+
+  test("with reduced motion the content is fully visible and not animated in", async ({ browser }) => {
+    const ctx = await browser.newContext({ reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    await page.goto(BRUNCH);
+    const anim = await page.locator("h1").evaluate((el) => getComputedStyle(el).animationName);
+    expect(anim).toBe("none");
+    await expect(page.getByRole("heading", { name: /Men’s Brunch/, level: 1 })).toBeVisible();
+    await ctx.close();
+  });
+
+  test("meta names both hosts and carries Event structured data", async ({ page }) => {
+    await page.goto(BRUNCH);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Co-hosted by Living Water Network and Malchut Impact Collective/);
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const event = ld.map((t) => JSON.parse(t)).find((j) => j["@type"] === "Event");
+    expect(event.organizer.map((o: { name: string }) => o.name)).toEqual(["Living Water Network", "Malchut Impact Collective"]);
+    expect(event.offers.map((o: { price: number }) => o.price)).toEqual([85, 149, 249]);
+  });
+});
+
+test.describe("Men’s Cabin Retreat (blocked from public launch)", () => {
+  test("shows the weekend, rooms, inclusions, travel and registration status", async ({ page }) => {
+    await page.goto(RETREAT);
+    await expect(page.getByRole("heading", { name: "Men’s Cabin Retreat", level: 1 })).toBeVisible();
+    await expect(page.locator("#retreat-hero").getByText("Malchut Impact Collective", { exact: true })).toBeVisible();
+    await expect(page.locator("#retreat-hero").getByText("Living Water Network", { exact: true })).toBeVisible();
+    for (const d of ["Friday", "Saturday", "Sunday"]) await expect(page.locator("#weekend").getByText(new RegExp(`\\b${d}\\b`)).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Where you’ll sleep" })).toBeVisible();
+    await expect(page.getByText("Inquiry only", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Everything but the drive home" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Getting there" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Registration isn’t open here yet/ })).toBeVisible();
+    await expect(page.getByText(/exact location shared privately/)).toBeVisible();
+    await noMalchutLinks(page);
+    await noHorizontalOverflow(page);
+  });
+
+  test("never shows a payable price or deposit outside the private-review panel", async ({ page }) => {
+    await page.goto(RETREAT);
+    const outside = await page.evaluate(() => {
+      const clone = document.body.cloneNode(true) as HTMLElement;
+      clone.querySelector("[data-private-review]")?.remove();
+      clone.querySelectorAll("script, style").forEach((n) => n.remove());
+      return clone.textContent ?? "";
+    });
+    expect(outside).not.toMatch(/\$\d/);
+    expect(outside).not.toMatch(/deposit.*\$|\$.*deposit/i);
+    await expect(page.locator("[data-private-review]")).toContainText("Private review · remove before launch");
+    await expect(page.locator("[data-private-review]")).toContainText("Conflict");
+  });
+
+  test("keeps the Luma listing out of the public flow and out of search", async ({ page }) => {
+    await page.goto(RETREAT);
+    const lumaLinks = page.locator('a[href*="luma.com"]');
+    await expect(lumaLinks).toHaveCount(1);
+    await expect(page.locator("[data-private-review]").locator('a[href="https://luma.com/4yww86pq"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('a[href="https://luma.com/ba95rg79"]')).toHaveCount(0);
+  });
+});
+
+test("an unrelated events slug returns not found", async ({ page }) => {
+  const response = await page.goto("/events/no-such-partner-event");
+  expect(response?.status()).toBe(404);
+});
