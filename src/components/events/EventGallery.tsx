@@ -103,7 +103,7 @@ export function EventGallery({
           <li
             key={image.src}
             aria-label={`${i + 1} of ${images.length}`}
-            className="w-[82%] shrink-0 snap-start sm:w-[58%] lg:w-[46%]"
+            className="w-[78%] shrink-0 snap-start sm:w-[400px] lg:w-[420px]"
           >
             <figure>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-black/30">
@@ -111,9 +111,9 @@ export function EventGallery({
                   src={image.src}
                   alt={image.alt}
                   fill
-                  sizes="(min-width: 1024px) 520px, (min-width: 640px) 60vw, 82vw"
+                  sizes="(min-width: 640px) 420px, 78vw"
                   loading="eager"
-                  className="object-cover"
+                  className="ev-grade object-cover"
                   style={{ objectPosition: image.position }}
                 />
               </div>

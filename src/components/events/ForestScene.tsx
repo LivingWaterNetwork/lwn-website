@@ -142,6 +142,9 @@ export function ForestScene({
       {fire && (
         <g className="ev-flicker" style={{ transformOrigin: "720px 720px" }}>
           <ellipse cx="720" cy="740" rx="360" ry="150" fill={`url(#${uid}-fire)`} />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <circle key={i} cx={700 + i * 8} cy="700" r={1.6 + (i % 3) * 0.6} fill="#ffc678" className="ev-ember" style={{ "--ev-delay": `${i * 900}ms`, "--ev-dx": `${(i % 2 ? 1 : -1) * (14 + i * 6)}px` } as React.CSSProperties} />
+          ))}
           <path d="M720 690C700 722 686 742 720 768C754 742 740 720 720 690Z" fill="#ffb55e" opacity="0.95" />
           <path d="M720 722C710 740 706 752 720 764C734 752 730 740 720 722Z" fill="#fff0c8" />
         </g>

@@ -40,20 +40,23 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
 
       {/* ───────────── HERO ───────────── */}
       <section id="brunch-hero" aria-labelledby="brunch-title" className="relative isolate overflow-hidden bg-[#1a100b] text-[#fbf3e4]">
-        <Image
-          src={event.hero.src}
-          alt=""
-          fill
-          priority
-          quality={70}
-          sizes="100vw"
-          className="ev-drift -z-20 object-cover"
-          style={{ objectPosition: event.hero.position }}
-        />
-        {/* Readable overlay: strong at the bottom where the type sits, lighter at the top so the fire shows. */}
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#1a100b] via-[#1a100b]/80 to-[#1a100b]/30 md:bg-gradient-to-r md:from-[#1a100b] md:via-[#1a100b]/75 md:to-[#1a100b]/20" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_80%_20%,rgba(232,163,61,0.28),transparent_55%)]" />
-
+        <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_75%_10%,rgba(232,163,61,0.35),transparent_60%),radial-gradient(ellipse_at_10%_100%,rgba(140,60,20,0.35),transparent_55%)]" />
+        {/* Photo is shown near its native size and feathered into the page, never stretched edge to edge. */}
+        <div
+          aria-hidden="true"
+          className="ev-grain absolute inset-x-0 top-0 -z-10 h-[40%] [mask-image:linear-gradient(to_bottom,black_30%,transparent)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[56%] md:[mask-image:linear-gradient(to_left,black_55%,transparent)]"
+        >
+          <Image
+            src={event.hero.src}
+            alt=""
+            fill
+            priority
+            quality={80}
+            sizes="(min-width: 768px) 56vw, 100vw"
+            className="ev-grade object-cover"
+            style={{ objectPosition: event.hero.position }}
+          />
+        </div>
         <div className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-5 pb-10 pt-8 sm:px-6 md:min-h-[640px] md:pb-16">
           <Link href="/events" className="ev-rise inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d9a6] underline-offset-4 hover:underline">
             <span aria-hidden="true" className="mr-2">←</span> All events
@@ -111,15 +114,15 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
       {/* ───────────── 01 ARRIVAL ───────────── */}
       <section aria-labelledby="arrival-heading" className="px-5 py-16 sm:px-6 md:py-24">
         <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[0.8fr_1fr] md:gap-16">
-          <figure className="relative mx-auto w-full max-w-sm md:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] rounded-b-xl bg-[#1a100b]">
+          <figure className="relative mx-auto w-full max-w-md md:max-w-none">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#1a100b]">
               <Image
                 src={event.arrival.src}
                 alt={event.arrival.alt}
                 fill
                 sizes="(min-width: 768px) 40vw, 90vw"
-                className="origin-[62%_18%] scale-[1.45] object-cover"
-                style={{ objectPosition: event.arrival.position }}
+                className="ev-grade object-cover"
+                style={{ objectPosition: "50% 0%" }}
               />
             </div>
             <figcaption className="mt-2 text-sm text-[#6b4a33]">Illustrative: {event.arrival.caption.toLowerCase()}.</figcaption>
@@ -166,8 +169,8 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
           {/* Editorial mosaic: one large, two supporting, text woven in. */}
           <div className="mt-10 grid gap-4 md:grid-cols-12 md:gap-6">
             <figure className="relative md:col-span-7 md:row-span-2">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl md:aspect-auto md:h-full md:min-h-[480px]">
-                <Image src={event.dining.large.src} alt={event.dining.large.alt} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" style={{ objectPosition: event.dining.large.position }} />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl md:aspect-auto md:h-full md:min-h-[420px]">
+                <Image src={event.dining.large.src} alt={event.dining.large.alt} fill sizes="(min-width: 768px) 58vw, 100vw" className="ev-grade object-cover" style={{ objectPosition: event.dining.large.position }} />
                 <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/70 to-transparent" />
                 <figcaption className="absolute bottom-3 left-4 text-sm font-semibold">{event.dining.large.caption}</figcaption>
               </div>
@@ -200,7 +203,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
               {[event.dining.detail, event.dining.plate].map((im) => (
                 <figure key={im.src}>
                   <div className="relative aspect-square overflow-hidden rounded-xl">
-                    <Image src={im.src} alt={im.alt} fill sizes="(min-width: 768px) 20vw, 45vw" className="object-cover" style={{ objectPosition: im.position }} />
+                    <Image src={im.src} alt={im.alt} fill sizes="(min-width: 768px) 20vw, 45vw" className="ev-grade object-cover" style={{ objectPosition: im.position }} />
                   </div>
                   <figcaption className="mt-2 text-sm text-[#fbf3e4]/85">{im.caption}</figcaption>
                 </figure>
@@ -241,9 +244,9 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                 ))}
               </ol>
             </div>
-            <figure className="md:pt-14">
+            <figure className="mx-auto w-full max-w-lg md:pt-14">
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-[#1a100b]">
-                <Image src={event.room.src} alt={event.room.alt} fill sizes="(min-width: 768px) 42vw, 100vw" className="object-cover" style={{ objectPosition: event.room.position }} />
+                <Image src={event.room.src} alt={event.room.alt} fill loading="eager" sizes="(min-width: 768px) 42vw, 100vw" className="ev-grade object-cover" style={{ objectPosition: event.room.position }} />
               </div>
               <figcaption className="mt-2 text-sm text-[#6b4a33]">Illustrative: {event.room.caption.toLowerCase()}.</figcaption>
             </figure>
@@ -290,7 +293,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                   <p className={`mt-1 ${featured ? "text-[#fbf3e4]/85" : "text-[#4a3321]"}`}>{t.tagline}</p>
                   <p className="mt-5 font-serif text-6xl font-semibold leading-none tabular-nums">{formatUSD(t.price)}</p>
 
-                  <details className="group mt-5 flex-1" open>
+                  <details className="group mt-5" open={featured}>
                     <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold ${featured ? "border-[#fbf3e4]/20" : "border-[#2b1a10]/15"}`}>
                       <span>What’s included</span>
                       <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
@@ -308,6 +311,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                     </ul>
                   </details>
 
+                  <div className="flex-1" />
                   <a
                     href={luma}
                     rel="noopener"

@@ -111,14 +111,40 @@
       animation: ev-twinkle 5s ease-in-out infinite;
       animation-delay: var(--ev-delay, 0ms);
     }
+    .ev-ember {
+      animation: ev-ember 6s ease-in infinite;
+      animation-delay: var(--ev-delay, 0ms);
+    }
     .ev-flicker {
       animation: ev-flicker 3.6s ease-in-out infinite;
     }
   }
 
+  /* One warm grade so photos of mixed origin sit in the same palette. */
+  .ev-grade {
+    filter: sepia(0.3) saturate(1.05) contrast(1.05) brightness(0.98);
+  }
+
+  /* Film grain: unifies and softly masks low-resolution photography. */
+  .ev-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
   @keyframes ev-drift {
     from { transform: scale(1.04) translate3d(0, 0, 0); }
     to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
+  }
+
+  @keyframes ev-ember {
+    0% { transform: translate3d(0, 0, 0); opacity: 0; }
+    15% { opacity: 0.95; }
+    100% { transform: translate3d(var(--ev-dx, 20px), -260px, 0); opacity: 0; }
   }
 
   @keyframes ev-twinkle {
