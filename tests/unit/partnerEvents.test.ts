@@ -48,6 +48,15 @@ describe("brunch (verified against Luma on 2026-12-07)", () => {
   it("does not claim approval is required (Luma lists none of the tickets as approval-only)", () => {
     expect(brunchEvent.tickets.every((t) => t.requiresApproval === false)).toBe(true);
   });
+  it("makes no unverifiable popularity or scarcity claims", () => {
+    const src = readFileSync(join(process.cwd(), "src/components/events/BrunchPage.tsx"), "utf8") + JSON.stringify(brunchEvent);
+    expect(src).not.toMatch(/most popular|best seller|selling fast|almost sold|limited spots|sold out/i);
+  });
+  it("frames each ticket with an audience line and honest price steps", () => {
+    expect(brunchEvent.tickets.every((t) => t.audience.length > 20)).toBe(true);
+    expect(brunchEvent.tickets[1].upgradeNote).toBe("+$" + (149 - 85) + " over The Table");
+    expect(brunchEvent.tickets[2].upgradeNote).toBe("+$" + (249 - 149) + " over The Sharpening Experience");
+  });
   it("does not promise a retreat credit", () => {
     expect(JSON.stringify(brunchEvent)).not.toMatch(/credit/i);
   });

@@ -230,6 +230,10 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
               <p className="mt-4 max-w-prose text-lg leading-relaxed text-[#4a3321]">
                 A guided conversation about faith, family and leadership. No performance, no pressure to say more than you’re ready to.
               </p>
+              <blockquote className="mt-8 border-l-4 border-[#c8761c] pl-5">
+                <p className="font-serif text-2xl italic leading-snug text-[#2b1a10]">“As iron sharpens iron, so one person sharpens another.”</p>
+                <footer className="mt-2 text-sm font-bold uppercase tracking-[0.14em] text-[#8a4b12]">Proverbs 27:17</footer>
+              </blockquote>
               <ol className="mt-8 divide-y divide-[#2b1a10]/15 border-y border-[#2b1a10]/15">
                 {event.topics.map((t, i) => (
                   <li key={t.title} className="grid grid-cols-[3rem_1fr] gap-4 py-6">
@@ -275,7 +279,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             <h2 id="tickets-heading" className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
               Three ways to take a seat
             </h2>
-            <p className="max-w-sm text-[#4a3321]">You’ll pick your ticket and check out on Luma. Every ticket includes the churrasco brunch.</p>
+            <p className="max-w-sm text-[#4a3321]">Every ticket includes the churrasco brunch. Tickets are sold on Luma, where you’ll confirm which one you want.</p>
           </div>
 
           <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_1fr_1fr]">
@@ -287,11 +291,13 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                   className={`flex flex-col rounded-2xl p-6 sm:p-7 ${featured ? "bg-[#1f130c] text-[#fbf3e4] ring-2 ring-[#e8a33d]" : "border border-[#2b1a10]/20 bg-[#fffaf0] text-[#2b1a10]"}`}
                 >
                   <p className={`text-xs font-extrabold uppercase tracking-[0.18em] ${featured ? "text-[#f3c06a]" : "text-[#8a4b12]"}`}>
-                    {featured ? "Most popular · the brunch" : i === 1 ? "Beyond brunch" : "Closest seat"}
+                    {featured ? "Start here · the brunch" : i === 1 ? "Beyond brunch" : "Closest seat"}
                   </p>
                   <h3 className="mt-2 font-serif text-3xl font-semibold leading-tight">{t.name}</h3>
                   <p className={`mt-1 ${featured ? "text-[#fbf3e4]/85" : "text-[#4a3321]"}`}>{t.tagline}</p>
                   <p className="mt-5 font-serif text-6xl font-semibold leading-none tabular-nums">{formatUSD(t.price)}</p>
+                  {t.upgradeNote && <p className={`mt-2 text-sm font-bold ${featured ? "text-[#f3c06a]" : "text-[#8a4b12]"}`}>{t.upgradeNote}</p>}
+                  <p className={`mt-3 text-[15px] leading-snug ${featured ? "text-[#fbf3e4]/90" : "text-[#4a3321]"}`}>{t.audience}</p>
 
                   <details className="group mt-5" open={featured}>
                     <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold ${featured ? "border-[#fbf3e4]/20" : "border-[#2b1a10]/15"}`}>
@@ -318,13 +324,38 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                     aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`}
                     className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-3 text-base font-bold transition ${featured ? "bg-[#e8a33d] text-[#2a1608] hover:bg-[#f2b455]" : "bg-[#2b1a10] text-[#fbf3e4] hover:bg-[#42291a]"}`}
                   >
-                    {featured ? "Reserve your seat" : `Choose ${t.short}`} →
+                    {featured ? "Reserve your seat" : `Get ${t.short}`} →
                   </a>
+                  <p className={`mt-2 text-center text-xs ${featured ? "text-[#fbf3e4]/75" : "text-[#6b4a33]"}`}>Opens Luma. Select {t.name} there.</p>
                 </article>
               );
             })}
           </div>
           <p className="mt-5 text-sm text-[#6b4a33]">Availability and checkout are handled on Luma, the same place for all three tickets.</p>
+        </div>
+      </section>
+
+      {/* ───────────── AFTER THE BRUNCH: LWN pathway ───────────── */}
+      <section aria-labelledby="next-heading" className="bg-[#1f130c] px-5 py-14 text-[#fbf3e4] sm:px-6 md:py-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-14">
+          <div>
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f3c06a]">After Saturday</p>
+            <h2 id="next-heading" className="mt-3 font-serif text-3xl font-semibold leading-tight md:text-4xl">The table is where it starts.</h2>
+            <p className="mt-4 max-w-prose text-lg leading-relaxed text-[#fbf3e4]/90">
+              Living Water Network exists to form leaders who are rooted in truth and sent to lead. If the brunch stirs something, there are next steps with us, from one-on-one mentorship to our Groundwork cohort.
+            </p>
+          </div>
+          <div className="flex flex-col gap-3">
+            <Link href="/programs/mentorship" className="flex min-h-14 items-center justify-between rounded-xl border border-[#fbf3e4]/25 px-5 py-3 font-semibold transition hover:border-[#e8a33d] hover:text-[#f3c06a]">
+              <span>Iron Sharpening Iron: mentorship <span className="block text-sm font-normal text-[#fbf3e4]/80">Be paired with a man further down the road</span></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link href="/cohort" className="flex min-h-14 items-center justify-between rounded-xl border border-[#fbf3e4]/25 px-5 py-3 font-semibold transition hover:border-[#e8a33d] hover:text-[#f3c06a]">
+              <span>Groundwork cohort <span className="block text-sm font-normal text-[#fbf3e4]/80">A 9-month formation journey</span></span>
+              <span aria-hidden="true">→</span>
+            </Link>
+            <p className="text-sm text-[#fbf3e4]/75">Living Water Network is an Atlanta-based 501(c)(3) nonprofit.</p>
+          </div>
         </div>
       </section>
 

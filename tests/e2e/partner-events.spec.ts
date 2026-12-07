@@ -50,6 +50,21 @@ test.describe("Men’s Brunch", () => {
     await noHorizontalOverflow(page);
   });
 
+  test("ticket cards are honest, and the page bridges to LWN's own pathway", async ({ page }) => {
+    await page.goto(BRUNCH);
+    await expect(page.getByText(/most popular/i)).toHaveCount(0);
+    await expect(page.locator("#tickets").getByText("+$64 over The Table")).toBeVisible();
+    await expect(page.locator("#tickets").getByText(/Opens Luma\. Select The Sharpening Experience there\./)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Iron Sharpening Iron: mentorship/ })).toHaveAttribute("href", "/programs/mentorship");
+    await expect(page.getByRole("link", { name: /Groundwork cohort/ })).toHaveAttribute("href", "/cohort");
+  });
+
+  test("serves a share card image", async ({ request }) => {
+    const res = await request.get(BRUNCH + "/opengraph-image");
+    expect(res.status()).toBe(200);
+    expect(res.headers()["content-type"]).toContain("image/png");
+  });
+
   test("gallery works by button, dots and keyboard", async ({ page }) => {
     await page.goto(BRUNCH);
     const g = page.getByRole("region", { name: "Reference photos of Fogo de Chão" });

@@ -31,6 +31,10 @@ export interface BrunchTicket {
   short: string;
   price: number;
   tagline: string;
+  /** Who this ticket is for, in one line. */
+  audience: string;
+  /** Price step over the previous ticket, shown as value framing. */
+  upgradeNote?: string;
   /** Verified on Luma: whether the host must approve before purchase. */
   requiresApproval: boolean;
   includes: readonly string[];
@@ -187,6 +191,7 @@ export const brunchEvent: BrunchEvent = {
       short: "The Table",
       price: 85,
       tagline: "Your seat at the table.",
+      audience: "Come hungry and ready to talk. This is the full brunch.",
       requiresApproval: false,
       includes: [
         "Brazilian churrasco brunch at Fogo de Chão Buckhead",
@@ -200,6 +205,8 @@ export const brunchEvent: BrunchEvent = {
       short: "Sharpening",
       price: 149,
       tagline: "Take the conversation past Saturday.",
+      audience: "For the man who wants a plan and a follow-up, not just a good morning.",
+      upgradeNote: "+$64 over The Table",
       requiresApproval: false,
       inheritsFrom: "The Table",
       includes: [
@@ -216,6 +223,8 @@ export const brunchEvent: BrunchEvent = {
       short: "Inner Council VIP",
       price: 249,
       tagline: "The closest seat, and a private conversation.",
+      audience: "For the man who wants a one-on-one conversation and the closest seat.",
+      upgradeNote: "+$100 over The Sharpening Experience",
       requiresApproval: false,
       inheritsFrom: "The Sharpening Experience",
       includes: [
