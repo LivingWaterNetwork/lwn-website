@@ -2,6 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const BRUNCH = "/events/the-masculine-journey-mens-brunch";
 const RETREAT = "/events/the-masculine-journey-cabin-retreat";
+// The retreat is off unless the server was started with PARTNER_RETREAT_PUBLIC=1.
+const RETREAT_ON = process.env.PARTNER_RETREAT_PUBLIC === "1";
 
 async function noHorizontalOverflow(page: Page) {
   const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
@@ -18,7 +20,8 @@ test("events index shows both pages and keeps the gala", async ({ page }) => {
   await expect(page.getByRole("heading", { name: "Upcoming events", level: 1 })).toBeVisible();
   await expect(page.getByText(/Co-hosted by Living Water Network and Malchut Impact Collective/).first()).toBeVisible();
   await expect(page.getByRole("link", { name: /Men’s Brunch at Fogo de Chão Buckhead/ })).toHaveAttribute("href", BRUNCH);
-  await expect(page.getByRole("link", { name: /Men’s Cabin Retreat/ })).toHaveAttribute("href", RETREAT);
+  await expect(page.getByRole("link", { name: /Men’s Cabin Retreat/ })).toHaveCount(RETREAT_ON ? 1 : 0);
+  await expect(page.locator(`a[href="${RETREAT}"]`)).toHaveCount(RETREAT_ON ? 1 : 0);
   await expect(page.getByRole("heading", { name: /^Headwaters/ })).toBeAttached();
   await noHorizontalOverflow(page);
   await noMalchutLinks(page);
@@ -37,7 +40,7 @@ test.describe("Men’s Brunch", () => {
     await expect(hero.getByText(/Buckhead/).locator("visible=true").first()).toBeVisible();
     await expect(hero.getByText(/11:30 a\.m\./).locator("visible=true").first()).toBeVisible();
     // The ticket action is in view without scrolling.
-    const cta = hero.getByRole("link", { name: /Reserve your seat · from \$85/ });
+    const cta = hero.getByRole("link", { name: /Reserve The Table · \$85/ });
     await expect(cta).toBeInViewport();
     // Every ticket link goes to the same signed-out public Luma page.
     const hrefs = await page.locator('a[href*="luma.com"]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -46,6 +49,8 @@ test.describe("Men’s Brunch", () => {
     await expect(page.locator("[data-event-page] form, [data-event-page] iframe")).toHaveCount(0);
     for (const price of ["$85", "$149", "$249"]) await expect(page.locator("#tickets").getByText(price, { exact: true })).toBeVisible();
     await expect(page.getByText(/approval/i)).toHaveCount(0);
+    await expect(hero.getByText(/Opens Luma\. Select The Table there\./)).toBeVisible();
+    await expect(page.getByText(/Fogo de Chão Buckhead/).first()).toBeVisible();
     await noMalchutLinks(page);
     await noHorizontalOverflow(page);
   });
@@ -109,7 +114,16 @@ test.describe("Men’s Brunch", () => {
   });
 });
 
-test.describe("Men’s Cabin Retreat (blocked from public launch)", () => {
+test("retreat is absent with the release flag off: route, index and sitemap", async ({ page, request }) => {
+  test.skip(RETREAT_ON, "flag-on run");
+  expect((await page.goto(RETREAT))?.status()).toBe(404);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain(BRUNCH);
+  expect(sitemap).not.toContain("cabin-retreat");
+});
+
+test.describe("Men’s Cabin Retreat (blocked from public launch; flag-on runs only)", () => {
+  test.skip(!RETREAT_ON, "retreat route is off by default");
   test("shows the weekend, rooms, inclusions, travel and registration status", async ({ page }) => {
     await page.goto(RETREAT);
     await expect(page.getByRole("heading", { name: "Men’s Cabin Retreat", level: 1 })).toBeVisible();
@@ -117,7 +131,7 @@ test.describe("Men’s Cabin Retreat (blocked from public launch)", () => {
     await expect(page.locator("#retreat-hero").getByText("Living Water Network", { exact: true })).toBeVisible();
     for (const d of ["Friday", "Saturday", "Sunday"]) await expect(page.locator("#weekend").getByText(new RegExp(`\\b${d}\\b`)).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Where you’ll sleep" })).toBeVisible();
-    await expect(page.getByText("Inquiry only", { exact: true })).toBeVisible();
+    await expect(page.getByText("Availability: being confirmed", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Everything but the drive home" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Getting there" })).toBeVisible();
     await expect(page.getByRole("heading", { name: /Registration isn’t open here yet/ })).toBeVisible();
@@ -126,27 +140,18 @@ test.describe("Men’s Cabin Retreat (blocked from public launch)", () => {
     await noHorizontalOverflow(page);
   });
 
-  test("never shows a payable price or deposit outside the private-review panel", async ({ page }) => {
+  test("never shows a payable price, deposit, comparison or Luma link while blocked", async ({ page }) => {
     await page.goto(RETREAT);
-    const outside = await page.evaluate(() => {
+    const text = await page.evaluate(() => {
       const clone = document.body.cloneNode(true) as HTMLElement;
-      clone.querySelector("[data-private-review]")?.remove();
       clone.querySelectorAll("script, style").forEach((n) => n.remove());
       return clone.textContent ?? "";
     });
-    expect(outside).not.toMatch(/\$\d/);
-    expect(outside).not.toMatch(/deposit.*\$|\$.*deposit/i);
-    await expect(page.locator("[data-private-review]")).toContainText("Private review · remove before launch");
-    await expect(page.locator("[data-private-review]")).toContainText("Conflict");
-  });
-
-  test("keeps the Luma listing out of the public flow and out of search", async ({ page }) => {
-    await page.goto(RETREAT);
-    const lumaLinks = page.locator('a[href*="luma.com"]');
-    await expect(lumaLinks).toHaveCount(1);
-    await expect(page.locator("[data-private-review]").locator('a[href="https://luma.com/4yww86pq"]')).toHaveCount(1);
+    expect(text).not.toMatch(/\$\d/);
+    expect(text).not.toMatch(/Private review|Conflict|Founding|Not bookable/);
+    await expect(page.locator('a[href*="luma.com"]')).toHaveCount(0);
+    await expect(page.locator("[data-private-review]")).toHaveCount(0);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.locator('a[href="https://luma.com/ba95rg79"]')).toHaveCount(0);
   });
 });
 

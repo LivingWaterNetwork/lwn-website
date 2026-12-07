@@ -3,8 +3,7 @@
  * Impact Collective. Two events, two personalities, one source of truth.
  *
  * Facts below were checked against the public Luma listings on 2026-12-07.
- * Anything still unresolved is flagged in `reviewNotes` and is shown only in
- * the retreat page's private-review panel.
+ * Unresolved retreat discrepancies live in a private handoff, never in code.
  */
 
 export const COHOST_LINE =
@@ -85,7 +84,7 @@ export interface BrunchEvent extends EventBase {
 export interface RetreatEvent extends EventBase {
   kind: "retreat";
   region: string;
-  /** "blocked" = not cleared for public launch; see reviewNotes. */
+  /** "blocked" = not cleared for public launch: no prices, no booking CTA. */
   launchStatus: "blocked" | "open";
   days: ReadonlyArray<{
     day: "Friday" | "Saturday" | "Sunday";
@@ -98,12 +97,6 @@ export interface RetreatEvent extends EventBase {
   rooms: readonly RetreatRoom[];
   included: readonly string[];
   stillConfirming: readonly string[];
-  reviewNotes: ReadonlyArray<{
-    item: string;
-    luma: string;
-    cohost: string;
-    status: "conflict" | "unverified" | "ok";
-  }>;
 }
 
 export type PartnerEvent = BrunchEvent | RetreatEvent;
@@ -318,7 +311,7 @@ export const retreatEvent: RetreatEvent = {
       id: "vip",
       name: "Ultimate VIP",
       summary: "Premium private accommodation with concierge-level support.",
-      detail: "Inquiry only. Not bookable through Luma.",
+      detail: "Availability being confirmed with the hosts.",
       inquiryOnly: true,
     },
   ],
@@ -336,63 +329,18 @@ export const retreatEvent: RetreatEvent = {
     "Final room options and prices",
     "Deposit and payment schedule",
   ],
-  reviewNotes: [
-    {
-      item: "Tiers and full prices",
-      luma: "Founding Brotherhood $1,447 (2 spots) · Founding Executive $1,997 (2) · Standard Brotherhood $1,797 (3) · Standard Executive $2,297 (3)",
-      cohost: "Brotherhood $1,547 · Executive $1,997 · Ultimate VIP $3,997",
-      status: "conflict",
-    },
-    {
-      item: "Deposit",
-      luma: "Flexible: at least 50% ($723.50 / $998.50 / $898.50 / $1,148.50); balance due Jan 22, 2027; Luma sales close Jan 23",
-      cohost: "$773.50 / $998.50 / $1,998.50",
-      status: "conflict",
-    },
-    {
-      item: "Transportation",
-      luma: "“Executive group transportation from Atlanta” listed on every tier",
-      cohost: "Private round-trip SUV listed for VIP only",
-      status: "conflict",
-    },
-    {
-      item: "Ultimate VIP",
-      luma: "Inquiry-only; not a Luma ticket",
-      cohost: "Listed as a $3,997 package",
-      status: "conflict",
-    },
-    {
-      item: "Approval and payment capture",
-      luma: "All tiers require host approval; payment is captured only after approval",
-      cohost: "Not stated",
-      status: "ok",
-    },
-    {
-      item: "Signed-out registration",
-      luma: "Listing page loads signed out (HTTP 200). The register-and-pay flow was not exercised: no orders were placed.",
-      cohost: "—",
-      status: "unverified",
-    },
-    {
-      item: "Location privacy",
-      luma: "Address hidden, guests only. This page names only “North Georgia mountains”.",
-      cohost: "—",
-      status: "ok",
-    },
-  ],
 };
 
 export const partnerEvents: readonly PartnerEvent[] = [brunchEvent, retreatEvent];
 
 /**
- * The retreat is blocked from public launch until the Luma/co-host conflict
- * and signed-out registration are resolved. Production hides it entirely
- * (route 404s, no index card, no sitemap entry); previews and local dev show
- * it. Flip with PARTNER_RETREAT_PUBLIC=1 once the host sign-off is in.
+ * The retreat is blocked from public launch until Luma matches the approved
+ * room names, prices, deposit terms, VIP availability and transportation.
+ * It is OFF everywhere (production, previews, local dev) unless
+ * PARTNER_RETREAT_PUBLIC=1 is set explicitly.
  */
 export function isRetreatPublic(): boolean {
-  if (process.env.PARTNER_RETREAT_PUBLIC === "1") return true;
-  return process.env.VERCEL_ENV !== "production";
+  return process.env.PARTNER_RETREAT_PUBLIC === "1";
 }
 
 export function visiblePartnerEvents(): readonly PartnerEvent[] {

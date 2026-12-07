@@ -6,13 +6,6 @@ import { type RetreatEvent, EVENTS_CONTACT_EMAIL } from "@/lib/partner-events";
 
 const rise = (ms: number) => ({ "--ev-delay": `${ms}ms` }) as React.CSSProperties;
 
-const STATUS_STYLE = {
-  conflict: "border-[#e8794a] bg-[#fff1e8] text-[#7a2d0c]",
-  unverified: "border-[#d9b64a] bg-[#fff8e1] text-[#6a5100]",
-  ok: "border-[#5aa27f] bg-[#eaf6ef] text-[#1c5236]",
-} as const;
-const STATUS_LABEL = { conflict: "Conflict", unverified: "Unverified", ok: "Consistent" } as const;
-
 function RoomGlyph({ id }: { id: "shared" | "private" | "vip" }) {
   const bed = (x: number) => (
     <g key={x} transform={`translate(${x} 0)`}>
@@ -153,7 +146,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
                 <p className="mt-2 flex-1 leading-relaxed text-[#fbf3e4]/90">{r.summary}</p>
                 <p className="mt-3 text-sm text-[#fbf3e4]/80">{r.detail}</p>
                 <p className="mt-5 inline-flex w-fit items-center rounded-full border border-[#f2a65a]/60 px-3 py-1 text-sm font-semibold text-[#f8c48c]">
-                  {r.inquiryOnly ? "Inquiry only" : "Price: being confirmed"}
+                  {r.inquiryOnly ? "Availability: being confirmed" : "Price: being confirmed"}
                 </p>
               </article>
             ))}
@@ -265,63 +258,6 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           )}
         </div>
       </section>
-
-      {/* ───────────── PRIVATE REVIEW (not for launch) ───────────── */}
-      {blocked && (
-        <section
-          id="review"
-          aria-labelledby="review-heading"
-          data-private-review
-          className="border-t-4 border-dashed border-[#c47a22] bg-[#fff6e6] px-5 py-14 sm:px-6"
-        >
-          <div className="mx-auto max-w-6xl">
-            <p className="inline-flex rounded-full bg-[#7a2d0c] px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-white">
-              Private review · remove before launch
-            </p>
-            <h2 id="review-heading" className="mt-3 font-serif text-3xl font-semibold md:text-4xl">
-              Why this retreat is blocked from public launch
-            </h2>
-            <p className="mt-3 max-w-3xl leading-relaxed text-[#4a2f08]">
-              Luma and the co-host’s published retreat details disagree, and the signed-out registration flow hasn’t been exercised. Luma figures were read from the live listing on 2026-12-07 with no orders placed. The co-host column is as reported in the v5 build; their site is client-rendered, so it could not be re-checked automatically.
-            </p>
-
-            <div className="mt-6 overflow-x-auto rounded-xl border border-[#c47a22]/50 bg-white">
-              <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-                <caption className="sr-only">Differences between the Luma listing and the co-host’s published retreat details</caption>
-                <thead className="bg-[#f6e5c4] text-[#4a2f08]">
-                  <tr>
-                    <th scope="col" className="p-3">Item</th>
-                    <th scope="col" className="p-3">Luma listing</th>
-                    <th scope="col" className="p-3">Co-host’s published</th>
-                    <th scope="col" className="p-3">Status</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#10261f]/10">
-                  {event.reviewNotes.map((n) => (
-                    <tr key={n.item} className="align-top">
-                      <th scope="row" className="p-3 font-semibold">{n.item}</th>
-                      <td className="p-3">{n.luma}</td>
-                      <td className="p-3">{n.cohost}</td>
-                      <td className="p-3">
-                        <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-bold ${STATUS_STYLE[n.status]}`}>{STATUS_LABEL[n.status]}</span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <a href={event.lumaUrl} rel="noopener" className="inline-flex min-h-11 items-center rounded-md border-2 border-[#7a2d0c] px-5 py-2 font-bold text-[#7a2d0c] hover:bg-[#7a2d0c] hover:text-white">
-                Open the live Luma listing (review only)
-              </a>
-              <p className="max-w-xl text-sm text-[#4a2f08]">
-                Don’t share this link publicly and don’t place a test order. Launch needs a host sign-off on one price/deposit set and a signed-out registration walkthrough.
-              </p>
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

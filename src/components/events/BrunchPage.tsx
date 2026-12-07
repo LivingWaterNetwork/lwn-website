@@ -31,8 +31,8 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
     <div data-event-page="brunch" className="bg-[#f6ecdc] pb-20 text-[#2b1a10] md:pb-0">
       <StickyTicketBar
         href={luma}
-        label="Reserve a seat"
-        detail={`Brunch · from ${formatUSD(event.priceFrom)}`}
+        label={`Reserve ${table.name} · ${formatUSD(table.price)}`}
+        detail={`Opens Luma · select ${table.name} there`}
         heroId="brunch-hero"
         endId="tickets"
         theme="amber"
@@ -87,12 +87,15 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
 
             <div className="ev-rise mt-4 sm:mt-7 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--ev-delay": "380ms" } as React.CSSProperties}>
               <a href={luma} rel="noopener" className={CTA}>
-                Reserve your seat · from {formatUSD(event.priceFrom)}
+                Reserve {table.name} · {formatUSD(table.price)}
               </a>
               <a href="#fogo" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#f3d9a6] underline underline-offset-4">
                 What’s on the table ↓
               </a>
             </div>
+            <p className="ev-rise mt-3 text-sm text-[#fbf3e4]/80" style={{ "--ev-delay": "420ms" } as React.CSSProperties}>
+              Opens Luma. Select {table.name} there. Upgrades: {upgrades.map((u) => formatUSD(u.price)).join(" and ")}.
+            </p>
 
             <dl className="ev-rise mt-8 hidden grid-cols-4 gap-x-6 border-t border-[#fbf3e4]/25 pt-5 sm:grid" style={{ "--ev-delay": "320ms" } as React.CSSProperties}>
               {[
@@ -324,7 +327,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                     aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`}
                     className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-3 text-base font-bold transition ${featured ? "bg-[#e8a33d] text-[#2a1608] hover:bg-[#f2b455]" : "bg-[#2b1a10] text-[#fbf3e4] hover:bg-[#42291a]"}`}
                   >
-                    {featured ? "Reserve your seat" : `Get ${t.short}`} →
+                    {featured ? `Reserve ${t.name}` : `Get ${t.short}`} →
                   </a>
                   <p className={`mt-2 text-center text-xs ${featured ? "text-[#fbf3e4]/75" : "text-[#6b4a33]"}`}>Opens Luma. Select {t.name} there.</p>
                 </article>
