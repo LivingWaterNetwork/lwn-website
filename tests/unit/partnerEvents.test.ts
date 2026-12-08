@@ -57,6 +57,14 @@ describe("brunch (verified against Luma on 2026-12-07)", () => {
     expect(brunchEvent.tickets[1].upgradeNote).toBe("+$" + (149 - 85) + " over The Table");
     expect(brunchEvent.tickets[2].upgradeNote).toBe("+$" + (249 - 149) + " over The Sharpening Experience");
   });
+  it("publishes the Brunch menu, advance request timing and a conditional retreat handoff without decorative emoji", () => {
+    const source = readFileSync(join(process.cwd(), "src/components/events/BrunchPage.tsx"), "utf8");
+    expect(source).toMatch(/Market Table and Brazilian sides/);
+    expect(source).toMatch(/Branzino, salmon and cauliflower steak/);
+    expect(source).toMatch(/January 14 at 11:30 a\.m\. ET/);
+    expect(source).toMatch(/isRetreatPublic\(\) &&/);
+    expect(source).not.toMatch(new RegExp("\\p{Extended_Pictographic}", "u"));
+  });
   it("does not promise a retreat credit", () => {
     expect(JSON.stringify(brunchEvent)).not.toMatch(/credit/i);
   });

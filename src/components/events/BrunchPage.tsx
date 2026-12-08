@@ -7,7 +7,17 @@ import {
   type BrunchEvent,
   EVENTS_CONTACT_EMAIL,
   formatUSD,
+  isRetreatPublic,
+  partnerEventPath,
+  retreatEvent,
 } from "@/lib/partner-events";
+
+const menuDetails = [
+  ["Tableside churrasco", "Gauchos carve fire-roasted cuts at the table. The published menu lists picanha, filet mignon, ribeye, lamb chops and roasted chicken, among other selections."],
+  ["Market Table and Brazilian sides", "Browse seasonal salads, fruit and charcuterie, plus the feijoada bar. Warm Brazilian cheese bread and traditional sides accompany the meal."],
+  ["Dessert and included drinks", "The published selection includes cheesecake or chocolate brigadeiro, plus fountain soda, coffee and tea."],
+  ["Alternative entrées", "Branzino, salmon and cauliflower steak are listed as no-extra-cost alternatives by advance request. Email the hosts at least 48 hours before brunch."],
+] as const;
 
 const CTA =
   "inline-flex min-h-12 items-center justify-center rounded-md bg-[#e8a33d] px-6 py-3 text-base font-bold text-[#2a1608] shadow-lg shadow-black/30 transition hover:bg-[#f2b455] focus-visible:ring-[#e8a33d] focus-visible:ring-offset-[#1a100b]";
@@ -78,7 +88,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             </h1>
 
             <p className="ev-rise mt-5 inline-flex items-center gap-2 rounded-full bg-[#e8a33d] px-4 py-2 text-sm font-extrabold text-[#2a1608]" style={{ "--ev-delay": "260ms" } as React.CSSProperties}>
-              <span aria-hidden="true">🔥</span> Brazilian churrasco included with every ticket
+              Brazilian churrasco included with every ticket
             </p>
 
 
@@ -195,11 +205,11 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                 ))}
               </ul>
               <p className="mt-5 border-t border-[#fbf3e4]/15 pt-4 text-sm leading-relaxed text-[#fbf3e4]/85">
-                Allergies or dietary needs? Tell us when you register, or write to{" "}
+                Allergies, dietary needs, or an alternative entrée? Write to{" "}
                 <a className="font-semibold text-[#f3c06a] underline underline-offset-2" href={`mailto:${EVENTS_CONTACT_EMAIL}?subject=Men%E2%80%99s%20Brunch%20dietary%20question`}>
                   {EVENTS_CONTACT_EMAIL}
                 </a>
-                .
+                . For alternative entrées, please reach out by January 14 at 11:30 a.m. ET.
               </p>
             </div>
 
@@ -211,6 +221,20 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                   </div>
                   <figcaption className="mt-2 text-sm text-[#fbf3e4]/85">{im.caption}</figcaption>
                 </figure>
+              ))}
+            </div>
+          </div>
+          <div className="mt-10 max-w-3xl">
+            <h3 className="font-serif text-2xl font-semibold">A closer look at brunch</h3>
+            <div className="mt-4 divide-y divide-[#fbf3e4]/20 border-y border-[#fbf3e4]/20">
+              {menuDetails.map(([title, description]) => (
+                <details key={title} className="group">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-3 font-semibold">
+                    {title}
+                    <span aria-hidden="true" className="text-[#f3c06a] transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-4 leading-relaxed text-[#fbf3e4]/85">{description}</p>
+                </details>
               ))}
             </div>
           </div>
@@ -350,6 +374,12 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             </p>
           </div>
           <div className="flex flex-col gap-3">
+            {isRetreatPublic() && (
+              <Link href={partnerEventPath(retreatEvent)} className="flex min-h-14 items-center justify-between gap-3 rounded-xl border border-[#fbf3e4]/25 px-5 py-3 font-semibold transition hover:border-[#e8a33d] hover:text-[#f3c06a]">
+                <span>Explore the Men’s Cabin Retreat <span className="block text-sm font-normal text-[#fbf3e4]/80">February 5–7, 2027 · Separate registration</span></span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
             <Link href="/programs/mentorship" className="flex min-h-14 items-center justify-between rounded-xl border border-[#fbf3e4]/25 px-5 py-3 font-semibold transition hover:border-[#e8a33d] hover:text-[#f3c06a]">
               <span>Iron Sharpening Iron: mentorship <span className="block text-sm font-normal text-[#fbf3e4]/80">Be paired with a man further down the road</span></span>
               <span aria-hidden="true">→</span>
@@ -373,7 +403,8 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
               ["What’s included in every ticket?", "Brazilian churrasco brunch at Fogo de Chão Buckhead, a guided table conversation, a digital reflection guide and community access."],
               ["When and where?", `${event.dateLabel}, ${event.timeLabel}, at ${event.venue} ${event.neighborhood.split(",")[0]}, ${event.address}.`],
               ["Can I come without a group?", "Yes. Come alone or bring a friend. You’ll be seated with other men either way."],
-              ["I have a dietary need.", `Note it when you register on Luma, or email ${EVENTS_CONTACT_EMAIL} as early as you can.`],
+              ["How do I request an alternative entrée or share an allergy?", `Email ${EVENTS_CONTACT_EMAIL}. Please request alternative entrées by January 14 at 11:30 a.m. ET. If you have an allergy, reach out as early as you can so we can check with the venue.`],
+              ["Can I change my plans after registering?", `Check your Luma confirmation for the organizer’s contact information, or email ${EVENTS_CONTACT_EMAIL} before assuming a refund or transfer is available.`],
               ["Something else?", `Write to ${EVENTS_CONTACT_EMAIL} and the Living Water Network team will answer.`],
             ].map(([q, a]) => (
               <details key={q} className="group">
