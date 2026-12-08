@@ -60,7 +60,7 @@ export function EventTicketCheckout({
         ref={dialog}
         onClose={onClose}
         aria-labelledby={titleId}
-        className="m-auto max-h-[92dvh] w-[95vw] max-w-xl overflow-y-auto rounded-xl border border-[#10261f]/20 bg-[#fbf7ee] p-0 text-[#10261f] backdrop:bg-[#060f1a]/75"
+        className="m-auto max-h-[92dvh] w-[95vw] max-w-xl overflow-y-auto rounded-sm border border-[#10261f]/20 bg-[#fbf7ee] p-0 text-[#10261f] backdrop:bg-[#060f1a]/75"
       >
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#10261f]/15 bg-[#fbf7ee] px-4 py-2">
           <h3 id={titleId} className="text-base font-bold">{name}</h3>

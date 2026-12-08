@@ -54,7 +54,7 @@ export function StickyTicketBar({
       ? "bg-[#e8a33d] text-[#2a1608]"
       : "bg-[#f2a65a] text-[#2a1608]";
 
-  const actionClassName = `inline-flex min-h-11 shrink-0 items-center rounded-md px-5 text-sm font-bold ${btn}`;
+  const actionClassName = `inline-flex min-h-11 shrink-0 items-center rounded-sm px-4 text-sm font-semibold ${btn}`;
 
   return (
     <div

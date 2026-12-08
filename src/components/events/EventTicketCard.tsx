@@ -14,7 +14,7 @@ export function ticketActionClasses(tone: TicketTone) {
   const skin = light
     ? "bg-[#232a34] text-white hover:bg-[#353f4b] focus-visible:outline-[#232a34]"
     : "bg-[#f5eee2] text-[#282422] hover:bg-white focus-visible:outline-[#f5eee2]";
-  return `inline-flex min-h-12 w-full items-center justify-center gap-1 rounded-md px-5 py-3 text-center text-base font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${skin}`;
+  return `inline-flex min-h-11 w-full items-center justify-between gap-2 rounded-sm px-4 py-2.5 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${skin}`;
 }
 export function ticketHintClasses(tone: TicketTone) {
   return `mt-2 text-center text-xs ${palettes[tone].body}`;
@@ -52,23 +52,23 @@ export function EventTicketCard({
   const color = palettes[tone];
   const { accent, body } = color;
   return (
-    <article data-ticket-tone={tone} className={`flex flex-col rounded-2xl border border-t-4 p-6 sm:p-7 ${color.shell}`}>
-      <p className={`text-xs font-extrabold uppercase tracking-[0.18em] ${accent}`}>{label}</p>
-      <h3 className="mt-2 font-serif text-3xl font-semibold leading-tight">{name}</h3>
+    <article data-ticket-tone={tone} className={`flex flex-col rounded-sm border px-5 py-6 sm:px-6 ${color.shell}`}>
+      <p className={`text-[11px] font-semibold uppercase tracking-[0.15em] ${accent}`}>{label}</p>
+      <h3 className="mt-3 font-serif text-[1.85rem] font-medium leading-[1.04] tracking-[-0.015em]">{name}</h3>
       {tagline && <p className={`mt-1 ${body}`}>{tagline}</p>}
-      <p className="mt-5 font-serif text-5xl font-semibold leading-none tabular-nums min-[360px]:text-6xl">{price}</p>
+      <p className="mt-5 font-serif text-[clamp(2.4rem,4vw,3rem)] font-medium leading-none tracking-[-0.025em] tabular-nums">{price}</p>
       {priceNote && <p className={`mt-2 text-sm font-bold ${accent}`}>{priceNote}</p>}
       {audience && <p className={`mt-3 text-[15px] leading-snug ${body}`}>{audience}</p>}
       <details className="group mt-5" open={featured}>
-        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold border-current/30`}>
+        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-semibold border-current/30`}>
           <span>What’s included</span>
           <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
         </summary>
-        <ul className="mt-2 space-y-2 text-[15px] leading-snug">
+        <ul className="mt-2 space-y-2 text-sm leading-relaxed">
           {inheritsFrom && <li className="font-semibold">Everything in {inheritsFrom}, plus:</li>}
           {includes.map((item) => (
             <li key={item} className="flex gap-2">
-              <span aria-hidden="true" className={accent}>✓</span>
+              <span aria-hidden="true" className={accent}>–</span>
               <span>{item}</span>
             </li>
           ))}

@@ -22,28 +22,11 @@ const propertyPhotos = [
 
 const dayPhotos = [propertyPhotos[3], propertyPhotos[2], propertyPhotos[4]] as const;
 
-function RoomGlyph({ id }: { id: "shared" | "private" | "vip" }) {
-  const bed = (x: number) => (
-    <g key={x} transform={`translate(${x} 0)`}>
-      <rect x="0" y="22" width="34" height="12" rx="2" />
-      <rect x="0" y="14" width="10" height="10" rx="2" />
-      <path d="M0 34v6M34 34v6" />
-    </g>
-  );
-  return (
-    <svg aria-hidden="true" viewBox="0 0 96 48" className="h-10 w-20 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      {id === "shared" && (<>{bed(4)}{bed(54)}</>)}
-      {id === "private" && bed(31)}
-      {id === "vip" && (<>{bed(31)}<path d="m48 2 3 6 6 1-4.5 4 1 6.5L48 17l-5.5 2.5 1-6.5L39 9l6-1z" /></>)}
-    </svg>
-  );
-}
-
 export function RetreatPage({ event }: { event: RetreatEvent }) {
   const depositUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   return (
-    <div data-event-page="retreat" className="bg-[#efe8da] pb-20 text-[#10261f] md:pb-0">
+    <div data-event-page="retreat" className="bg-[#f6f2e8] pb-20 text-[#10261f] md:pb-0">
       <StickyTicketBar
         href="#registration"
         external={false}
@@ -59,9 +42,9 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
         <div aria-hidden="true" className="absolute inset-0 -z-20">
           <Image src={propertyPhotos[0].src} alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: propertyPhotos[0].position }} />
         </div>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b1f1a]/90 via-[#0b1f1a]/55 to-[#0b1f1a]/75" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#081b16]/80 via-[#081b16]/55 to-[#081b16]/85" />
 
-        <div className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col px-5 pb-10 pt-8 sm:px-6 md:min-h-[680px] md:pb-14">
+        <div className="mx-auto flex min-h-[clamp(33rem,84svh,42rem)] max-w-6xl flex-col px-5 pb-10 pt-8 sm:px-6 md:min-h-[620px] md:pb-14">
           <Link href="/events" className="ev-rise inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#cfe6d6] underline-offset-4 hover:underline">
             <span aria-hidden="true" className="mr-2">←</span> All events
           </Link>
@@ -73,16 +56,16 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             <p className="ev-rise mt-5 text-xs font-extrabold uppercase tracking-[0.24em] text-[#f2a65a] md:mt-8" style={rise(120)}>
               The Masculine Journey
             </p>
-            <h1 id="retreat-title" className="ev-rise mt-2 text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl md:text-7xl" style={rise(180)}>
+            <h1 id="retreat-title" className="ev-rise mt-2 font-serif text-[clamp(2.65rem,7.2vw,5rem)] font-normal leading-[0.96] tracking-[-0.025em]" style={rise(180)}>
               Men’s Cabin Retreat
             </h1>
-            <p className="ev-rise mx-auto mt-5 hidden max-w-xl text-xl leading-relaxed text-[#fbf3e4]/95 sm:block" style={rise(240)}>
-              A weekend away. Fire, good food, quiet, and honest conversation with other men.
+            <p className="ev-rise mx-auto mt-5 max-w-[32rem] text-base leading-relaxed text-[#fbf3e4]/95 sm:text-lg" style={rise(240)}>
+              Two nights in the mountains for shared meals, quiet, and guided conversation.
             </p>
           </div>
 
           <div className="ev-rise mx-auto mt-auto w-full max-w-3xl pt-8 md:pt-14" style={rise(320)}>
-            <dl className="grid grid-cols-3 divide-x divide-[#fbf3e4]/25 rounded-xl border border-[#fbf3e4]/25 bg-[#0b1f1a]/70 text-center backdrop-blur">
+            <dl className="grid grid-cols-3 divide-x divide-[#fbf3e4]/30 border-y border-[#fbf3e4]/30 text-center">
               {[
                 ["Dates", "Feb 5–7, 2027"],
                 ["From", "Fri 4:00 p.m."],
@@ -96,7 +79,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             </dl>
             <p className="mt-3 text-center text-sm text-[#fbf3e4]/90">{event.region} · exact location shared privately with confirmed guests</p>
             <div className="mt-5 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-3">
-              <a href="#registration" className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[#f2a65a] px-7 py-3 text-base font-bold text-[#2a1608] transition hover:bg-[#f8bb7d] sm:w-auto focus-visible:ring-[#f2a65a] focus-visible:ring-offset-[#0b1f1a]">
+              <a href="#registration" className="inline-flex min-h-12 w-full items-center justify-center rounded-sm bg-[#e9cc9a] px-7 py-3 text-sm font-semibold text-[#2a1608] transition hover:bg-[#f3dcba] sm:w-auto focus-visible:ring-[#f2a65a] focus-visible:ring-offset-[#0b1f1a]">
                 See retreat tickets
               </a>
               <a href="#weekend" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#cfe6d6] underline underline-offset-4">
@@ -124,27 +107,21 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             Friday, Saturday, Sunday
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#2f4a3f]">
-            Two nights away, paced so the first evening is for arriving, the middle day is for going deeper, and the last morning is for deciding what to carry home.
+            Settle in Friday, spend Saturday in conversation and reflection, and close the weekend together on Sunday.
           </p>
 
           <ol className="relative mt-12 grid gap-8 md:grid-cols-3 md:gap-6">
             {event.days.map((d, i) => (
-              <li key={d.day} className="relative flex flex-col overflow-hidden rounded-2xl bg-[#fbf7ee] shadow-sm ring-1 ring-[#10261f]/10">
+              <li key={d.day} className="relative flex flex-col border-b border-[#10261f]/15">
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#0b1f1a]">
                   <Image src={(dayPhotos[i] ?? propertyPhotos[0]).src} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
-                  <p className="absolute left-4 top-3 rounded-full bg-[#0b1f1a]/80 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#fbf3e4]">
-                    <span aria-hidden="true">{i + 1} · </span>{d.day}
-                  </p>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col py-5">
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.17em] text-[#1f6b4f]"><span aria-hidden="true">{String(i + 1).padStart(2, "0")} · </span>{d.day}</p>
                   <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1f6b4f]">{d.kicker}</p>
                   <h3 className="mt-1 font-serif text-2xl font-semibold leading-snug">{d.title}</h3>
                   <p className="mt-3 flex-1 leading-relaxed text-[#2f4a3f]">{d.body}</p>
-                  <ul className="mt-5 flex flex-wrap gap-2">
-                    {d.marks.map((m) => (
-                      <li key={m} className="rounded-full border border-[#10261f]/20 px-3 py-1 text-sm font-semibold">{m}</li>
-                    ))}
-                  </ul>
+                  <p className="mt-4 border-t border-[#10261f]/10 pt-3 text-sm leading-relaxed text-[#2f4a3f]">{d.marks.join("  ·  ")}</p>
                 </div>
               </li>
             ))}
@@ -164,14 +141,10 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           </p>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
             {event.rooms.map((r) => (
-              <article key={r.id} className="flex flex-col rounded-2xl border border-[#fbf3e4]/20 bg-[#0b1f1a] p-6">
-                <div className="text-[#f2a65a]"><RoomGlyph id={r.id} /></div>
-                <h3 className="mt-4 font-serif text-2xl font-semibold">{r.name}</h3>
+              <article key={r.id} className="flex flex-col border-t border-[#fbf3e4]/30 py-5 md:pr-6">
+                <h3 className="font-serif text-2xl font-medium">{r.name}</h3>
                 <p className="mt-2 flex-1 leading-relaxed text-[#fbf3e4]/90">{r.summary}</p>
                 <p className="mt-3 text-sm text-[#fbf3e4]/80">{r.detail}</p>
-                <p className="mt-5 inline-flex w-fit items-center rounded-full border border-[#f2a65a]/60 px-3 py-1 text-sm font-semibold text-[#f8c48c]">
-                  See ticket options below
-                </p>
               </article>
             ))}
           </div>
@@ -188,14 +161,14 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             </h2>
             <ul className="mt-7 grid gap-3 sm:grid-cols-2">
               {event.included.map((x) => (
-                <li key={x} className="flex gap-3 rounded-lg bg-[#fbf7ee] p-4 ring-1 ring-[#10261f]/10">
+                <li key={x} className="flex gap-3 border-b border-[#10261f]/15 py-3">
                   <span aria-hidden="true" className="font-bold text-[#1f6b4f]">✓</span>
                   <span className="leading-snug">{x}</span>
                 </li>
               ))}
             </ul>
           </div>
-          <aside aria-labelledby="booking-heading" className="self-start rounded-2xl border border-[#1f6b4f]/30 bg-[#fbf7ee] p-6">
+          <aside aria-labelledby="booking-heading" className="self-start border-t border-[#1f6b4f]/40 pt-5 md:mt-8">
             <h3 id="booking-heading" className="font-serif text-2xl font-semibold">Before you request a place</h3>
             <p className="mt-2 text-[#2f4a3f]">The hosts review requests on Luma. Check the current price, availability and payment terms there before submitting.</p>
           </aside>
