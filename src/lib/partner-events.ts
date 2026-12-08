@@ -45,7 +45,6 @@ export interface RetreatRoom {
   name: string;
   summary: string;
   detail: string;
-  inquiryOnly?: boolean;
 }
 
 interface EventBase {
@@ -83,7 +82,7 @@ export interface BrunchEvent extends EventBase {
 
 export interface RetreatTicket {
   name: string;
-  room: "shared" | "private";
+  room: "shared" | "private" | "vip";
   price: number;
   minimumDeposit: number;
 }
@@ -317,15 +316,14 @@ export const retreatEvent: RetreatEvent = {
     {
       id: "vip",
       name: "Ultimate VIP",
-      summary: "Premium private accommodation with concierge-level support.",
-      detail: "Ask the hosts about availability. This is not a bookable ticket on Luma.",
-      inquiryOnly: true,
+      summary: "A premium private bedroom with concierge support.",
+      detail: "Includes private round-trip executive SUV transportation from Atlanta instead of group travel.",
     },
   ],
   included: [
     "Two nights, February 5–7",
     "Scheduled meals and hospitality",
-    "Group transportation from Atlanta",
+    "Round-trip transportation from Atlanta with every ticket",
     "Welcome gifts",
     "Bible and leadership journal",
     "Full retreat programming, including The Sharpening Table and Inner Council",
@@ -333,10 +331,9 @@ export const retreatEvent: RetreatEvent = {
     "A 90-Day Personal Growth Plan",
   ],
   tickets: [
-    { name: "Founding Brotherhood", room: "shared", price: 1447, minimumDeposit: 723.50 },
-    { name: "Founding Executive", room: "private", price: 1997, minimumDeposit: 998.50 },
-    { name: "Standard Brotherhood", room: "shared", price: 1797, minimumDeposit: 898.50 },
-    { name: "Standard Executive", room: "private", price: 2297, minimumDeposit: 1148.50 },
+    { name: "Brotherhood · Shared room", room: "shared", price: 1547, minimumDeposit: 773.50 },
+    { name: "Executive · Private room", room: "private", price: 1997, minimumDeposit: 998.50 },
+    { name: "Ultimate VIP Experience", room: "vip", price: 3997, minimumDeposit: 1998.50 },
   ],
 };
 

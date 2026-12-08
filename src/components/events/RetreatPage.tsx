@@ -146,7 +146,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
                 <p className="mt-2 flex-1 leading-relaxed text-[#fbf3e4]/90">{r.summary}</p>
                 <p className="mt-3 text-sm text-[#fbf3e4]/80">{r.detail}</p>
                 <p className="mt-5 inline-flex w-fit items-center rounded-full border border-[#f2a65a]/60 px-3 py-1 text-sm font-semibold text-[#f8c48c]">
-                  {r.inquiryOnly ? "Inquiry only" : "See ticket options below"}
+                  See ticket options below
                 </p>
               </article>
             ))}
@@ -186,7 +186,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           <div className="mt-6 divide-y divide-[#10261f]/15 border-y border-[#10261f]/15">
             {[
               ["Where is it?", `In the ${event.region}. We keep the exact address private. Confirmed guests receive it, with arrival instructions, directly from the hosts.`],
-              ["Is transportation provided?", "Luma lists group transportation from Atlanta for all four ticket options. The hosts share pickup details with confirmed guests."],
+              ["Is transportation provided?", "Every ticket includes round-trip transportation from Atlanta. Brotherhood and Executive use group transportation; Ultimate VIP uses a private executive SUV. The hosts share pickup details with confirmed guests."],
               ["When do I arrive and leave?", "Arrive from 4:00 p.m. on Friday, February 5. The retreat closes at 10:30 a.m. on Sunday, February 7."],
               ["Who is hosting?", "Living Water Network and Malchut Impact Collective, as equal co-hosts."],
               ["Who do I ask?", `Write to ${EVENTS_CONTACT_EMAIL} and the Living Water Network team will reply.`],
@@ -217,7 +217,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
             {event.tickets.map((ticket) => (
               <li key={ticket.name} className="rounded-2xl bg-[#fbf7ee] p-5 ring-1 ring-[#10261f]/10">
-                <p className="text-sm font-semibold text-[#1f6b4f]">{ticket.room === "shared" ? "Shared room · designated bed" : "Private bedroom"}</p>
+                <p className="text-sm font-semibold text-[#1f6b4f]">{ticket.room === "shared" ? "Shared room · designated bed" : ticket.room === "vip" ? "Premium private bedroom · private SUV" : "Private bedroom"}</p>
                 <h3 className="mt-2 font-serif text-2xl font-semibold">{ticket.name}</h3>
                 <p className="mt-3 text-xl font-semibold">{formatUSD(ticket.price)} full price</p>
                 <p className="mt-1 text-[#2f4a3f]">{depositUSD.format(ticket.minimumDeposit)} minimum deposit on Luma</p>
@@ -225,7 +225,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             ))}
           </ul>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">
-            If you choose a deposit, Luma lists January 22, 2027 as the balance due date. Confirm how to pay any remainder with the hosts.
+            If you choose a deposit, Luma lists the balance due by 11:59 p.m. ET on January 22, 2027, and says the deposit is nonrefundable if you cancel. Follow the hosts’ instructions for paying the balance.
           </p>
           <p className="mt-6">
             Questions in the meantime?{" "}
