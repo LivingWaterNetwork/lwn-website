@@ -1,4 +1,4 @@
-import { EventTicketCard } from "./EventTicketCard";
+import { EventTicketCard, EventTicketGrid, ticketActionClasses, ticketHintClasses } from "./EventTicketCard";
 import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
@@ -228,7 +228,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
       </section>
 
       {/* ───────────── REGISTRATION STATUS ───────────── */}
-      <section id="registration" aria-labelledby="registration-heading" className="scroll-mt-4 px-5 py-16 sm:px-6 md:py-24">
+      <section id="registration" aria-labelledby="registration-heading" className="scroll-mt-24 px-5 py-16 sm:px-6 md:py-24">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b4f]">Retreat packages</p>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
@@ -239,21 +239,16 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
               Round-trip transportation is included with every package. Start your request here; the hosts must approve it before Luma captures payment.
             </p>
           </div>
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_1fr_1fr]">
-            {event.tickets.map((ticket) => (
-              <EventTicketCard
-                key={ticket.name}
-                tone="forest"
-                featured={ticket.room === "shared"}
-                label={ticket.room === "shared" ? "Start here · shared room" : ticket.room === "vip" ? "Private SUV · VIP" : "Private room"}
-                name={ticket.name}
-                price={formatUSD(ticket.price)}
-                priceNote={`Full price · ${depositUSD.format(ticket.minimumDeposit)} minimum deposit`}
-                includes={ticket.features}
-                action={<RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} featured={ticket.room === "shared"} />}
-              />
-            ))}
-          </div>
+          <EventTicketGrid tickets={event.tickets} render={(ticket, featured, tone) => (
+            <EventTicketCard
+              key={ticket.name} featured={featured} tone={tone}
+              label={ticket.room === "shared" ? "Shared room" : ticket.room === "vip" ? "Private SUV · VIP" : "Private room"}
+              name={ticket.name} price={formatUSD(ticket.price)}
+              priceNote={`Full price · ${depositUSD.format(ticket.minimumDeposit)} minimum deposit`}
+              includes={ticket.features}
+              action={<RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} actionClassName={ticketActionClasses(tone)} hintClassName={ticketHintClasses(tone)} />}
+            />
+          )} />
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">
             If you choose a deposit, Luma lists the balance due by 11:59 p.m. ET on January 22, 2027, and says the deposit is nonrefundable if you cancel. Follow the hosts’ instructions for paying the balance.
           </p>
