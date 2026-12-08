@@ -100,14 +100,14 @@ describe("retreat (public Luma listing)", () => {
     const dir = join(process.cwd(), "public/images/events/masculine-journey");
     expect(readdirSync(dir).filter((f) => f.startsWith("cabin"))).toEqual([]);
   });
-  it("matches all four public Luma tickets and does not sell VIP", () => {
+  it("matches the three public Luma tickets, including the bookable VIP option", () => {
     expect(retreatEvent.tickets.map((t) => [t.name, t.price, t.minimumDeposit])).toEqual([
-      ["Founding Brotherhood", 1447, 723.50],
-      ["Founding Executive", 1997, 998.50],
-      ["Standard Brotherhood", 1797, 898.50],
-      ["Standard Executive", 2297, 1148.50],
+      ["Brotherhood · Shared room", 1547, 773.50],
+      ["Executive · Private room", 1997, 998.50],
+      ["Ultimate VIP Experience", 3997, 1998.50],
     ]);
-    expect(retreatEvent.rooms.find((r) => r.id === "vip")?.inquiryOnly).toBe(true);
+    expect(retreatEvent.rooms.find((r) => r.id === "vip")?.detail).toMatch(/private round-trip executive SUV/);
+    expect(retreatEvent.included).toContain("Round-trip transportation from Atlanta with every ticket");
     expect("reviewNotes" in retreatEvent).toBe(false);
   });
   it("is public unless the flag is explicitly switched off", () => {

@@ -143,7 +143,7 @@ test.describe("Men’s Cabin Retreat", () => {
     await expect(page.locator("#retreat-hero").getByText("Living Water Network", { exact: true })).toBeVisible();
     for (const d of ["Friday", "Saturday", "Sunday"]) await expect(page.locator("#weekend").getByText(new RegExp(`\\b${d}\\b`)).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Where you’ll sleep" })).toBeVisible();
-    await expect(page.getByText("Inquiry only", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Includes private round-trip executive SUV/)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Everything but the drive home" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Getting there" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Request your place" })).toBeVisible();
@@ -155,7 +155,7 @@ test.describe("Men’s Cabin Retreat", () => {
   test("shows public Luma prices, approval terms and one booking destination", async ({ page, request }) => {
     await page.goto(RETREAT);
     const registration = page.locator("#registration");
-    for (const price of ["$1,447", "$1,997", "$1,797", "$2,297"]) {
+    for (const price of ["$1,547", "$1,997", "$3,997"]) {
       await expect(registration.getByText(price + " full price", { exact: true })).toBeVisible();
     }
     await expect(registration.getByText(/Host approval is required/)).toBeVisible();
