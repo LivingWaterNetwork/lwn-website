@@ -67,6 +67,15 @@ test.describe("Men’s Brunch", () => {
     await expect(page.getByRole("link", { name: /Groundwork cohort/ })).toHaveAttribute("href", "/cohort");
   });
 
+  test("guests can open menu details and find the meal request cutoff", async ({ page }) => {
+    await page.goto(BRUNCH);
+    const menu = page.locator("#fogo");
+    await menu.getByText("Alternative entrées", { exact: true }).click();
+    await expect(menu.getByText(/Branzino, salmon and cauliflower steak/)).toBeVisible();
+    await expect(menu.getByText(/January 14 at 11:30 a\.m\. ET/)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Explore the Men’s Cabin Retreat/ })).toHaveCount(RETREAT_ON ? 1 : 0);
+  });
+
   test("serves a share card image", async ({ request }) => {
     const res = await request.get(BRUNCH + "/opengraph-image");
     expect(res.status()).toBe(200);

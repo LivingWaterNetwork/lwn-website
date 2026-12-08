@@ -223,7 +223,7 @@ export const brunchEvent: BrunchEvent = {
       short: "Inner Council VIP",
       price: 249,
       tagline: "The closest seat, and a private conversation.",
-      audience: "For the man who wants a one-on-one conversation and the closest seat.",
+      audience: "For the man who wants a more private conversation and reserved VIP seating.",
       upgradeNote: "+$100 over The Sharpening Experience",
       requiresApproval: false,
       inheritsFrom: "The Sharpening Experience",
