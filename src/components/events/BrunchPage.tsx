@@ -32,7 +32,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
   const [table] = event.tickets;
   const luma = event.lumaUrl;
   const tableCheckout = { name: table.name, ticketId: table.lumaTicketId, eventId: event.lumaEventId, lumaUrl: luma };
-  const tableLabel = `Reserve ${table.name} · ${formatUSD(table.price)}`;
+  const tableLabel = `Reserve your seat · ${formatUSD(table.price)}`;
 
   return (
     <div data-event-page="brunch" className="bg-[#faf5eb] pb-20 text-[#2b1a10] md:pb-0">
@@ -316,8 +316,8 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                 <div className="mt-6">
                   <EventTicketCheckout name={t.name} eventId={event.lumaEventId} ticketId={t.lumaTicketId}
                     lumaUrl={luma} actionClassName={ticketActionClasses(tone)} hintClassName={ticketHintClasses(tone)}
-                    ariaLabel={`Choose ${t.name}, ${formatUSD(t.price)}`}>
-                    {t.name === table.name ? `Reserve ${t.name}` : `Get ${t.short}`} <span aria-hidden="true">→</span>
+                    ariaLabel={t.name === table.name ? `Reserve your seat, ${t.name}, ${formatUSD(t.price)}` : `Choose ${t.name}, ${formatUSD(t.price)}`}>
+                    {t.name === table.name ? "Reserve your seat" : `Get ${t.short}`} <span aria-hidden="true">→</span>
                   </EventTicketCheckout>
                 </div>
               }

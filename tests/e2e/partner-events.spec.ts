@@ -43,7 +43,7 @@ test.describe("Men’s Brunch", () => {
     await expect(hero.getByText(/Buckhead/).locator("visible=true").first()).toBeVisible();
     await expect(hero.getByText(/11:30 a\.m\./).locator("visible=true").first()).toBeVisible();
     // The ticket action is in view without scrolling.
-    const cta = hero.getByRole("button", { name: /Reserve The Table · \$85/ });
+    const cta = hero.getByRole("button", { name: /Reserve your seat · \$85/ });
     await expect(cta).toBeInViewport();
     // Only the direct fallback is a Luma link; primary ticket actions are buttons.
     const hrefs = await page.locator('a[href*="luma.com"]:visible').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
@@ -79,15 +79,15 @@ test.describe("Men’s Brunch", () => {
     await page.goto(BRUNCH);
     const table = "ttype-DMtT7lHongwnjOT";
     const cases = [
-      { opener: page.locator("#brunch-hero").getByRole("button", { name: "Reserve The Table · $85" }), id: table },
-      { opener: page.locator("#tickets").getByRole("button", { name: "Choose The Table, $85" }), id: table },
+      { opener: page.locator("#brunch-hero").getByRole("button", { name: "Reserve your seat · $85" }), id: table },
+      { opener: page.locator("#tickets").getByRole("button", { name: "Reserve your seat, The Table, $85" }), id: table },
       { opener: page.locator("#tickets").getByRole("button", { name: "Choose The Sharpening Experience, $149" }), id: "ttype-6e5J8IOnV8Mf93G" },
       { opener: page.locator("#tickets").getByRole("button", { name: "Choose Inner Council VIP, $249" }), id: "ttype-2w9AQ6svvBvd3rP" },
     ];
     if ((page.viewportSize()?.width ?? 0) < 768) {
       await page.locator("#fogo").scrollIntoViewIfNeeded();
       cases.unshift({
-        opener: page.locator(".fixed").getByRole("button", { name: "Reserve The Table · $85" }),
+        opener: page.locator(".fixed").getByRole("button", { name: "Reserve your seat · $85" }),
         id: table,
       });
     }
