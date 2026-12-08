@@ -250,11 +250,11 @@ export const brunchEvent: BrunchEvent = {
       body: "At home, at work and in your friendships. What to keep, what to change, and who can help you do it.",
     },
   ],
-  hero: { ...fogo.dining, position: "63% 61%" },
-  arrival: fogo.arrival,
+  hero: { ...fogo.arrival, position: "62% 28%" },
+  arrival: fogo.dining,
   dining: { large: fogo.tableside, detail: fogo.carving, plate: fogo.brunch },
   room: fogo.setting,
-  gallery: [fogo.churrasco, fogo.setting, fogo.brunch, fogo.carving, fogo.tableside, fogo.arrival],
+  gallery: [fogo.churrasco, fogo.setting, fogo.brunch, fogo.carving, fogo.tableside, fogo.dining],
 };
 
 // ---------------------------------------------------------------------------
