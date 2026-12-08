@@ -1,3 +1,4 @@
+import { EventTicketCard, EventTicketGrid, ticketActionClasses, ticketHintClasses } from "./EventTicketCard";
 import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
@@ -298,7 +299,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
       </section>
 
       {/* ───────────── 04 CHOOSE YOUR SEAT ───────────── */}
-      <section id="tickets" aria-labelledby="tickets-heading" className="scroll-mt-4 px-5 py-16 sm:px-6 md:py-24">
+      <section id="tickets" aria-labelledby="tickets-heading" className="scroll-mt-24 px-5 py-16 sm:px-6 md:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="text-[#8a4b12]">
             <StepLabel n="04">Choose your seat</StepLabel>
@@ -310,55 +311,22 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             <p className="max-w-sm text-[#4a3321]">Every ticket includes the churrasco brunch. Tickets are sold on Luma, where you’ll confirm which one you want.</p>
           </div>
 
-          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_1fr_1fr]">
-            {[table, ...upgrades].map((t, i) => {
-              const featured = i === 0;
-              return (
-                <article
-                  key={t.name}
-                  className={`flex flex-col rounded-2xl p-6 sm:p-7 ${featured ? "bg-[#1f130c] text-[#fbf3e4] ring-2 ring-[#e8a33d]" : "border border-[#2b1a10]/20 bg-[#fffaf0] text-[#2b1a10]"}`}
-                >
-                  <p className={`text-xs font-extrabold uppercase tracking-[0.18em] ${featured ? "text-[#f3c06a]" : "text-[#8a4b12]"}`}>
-                    {featured ? "Start here · the brunch" : i === 1 ? "Beyond brunch" : "Closest seat"}
-                  </p>
-                  <h3 className="mt-2 font-serif text-3xl font-semibold leading-tight">{t.name}</h3>
-                  <p className={`mt-1 ${featured ? "text-[#fbf3e4]/85" : "text-[#4a3321]"}`}>{t.tagline}</p>
-                  <p className="mt-5 font-serif text-6xl font-semibold leading-none tabular-nums">{formatUSD(t.price)}</p>
-                  {t.upgradeNote && <p className={`mt-2 text-sm font-bold ${featured ? "text-[#f3c06a]" : "text-[#8a4b12]"}`}>{t.upgradeNote}</p>}
-                  <p className={`mt-3 text-[15px] leading-snug ${featured ? "text-[#fbf3e4]/90" : "text-[#4a3321]"}`}>{t.audience}</p>
-
-                  <details className="group mt-5" open={featured}>
-                    <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold ${featured ? "border-[#fbf3e4]/20" : "border-[#2b1a10]/15"}`}>
-                      <span>What’s included</span>
-                      <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
-                    </summary>
-                    <ul className="mt-2 space-y-2 text-[15px] leading-snug">
-                      {t.inheritsFrom && (
-                        <li className="font-semibold">Everything in {t.inheritsFrom}, plus:</li>
-                      )}
-                      {t.includes.map((x) => (
-                        <li key={x} className="flex gap-2">
-                          <span aria-hidden="true" className={featured ? "text-[#e8a33d]" : "text-[#8a4b12]"}>✓</span>
-                          <span>{x}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-
-                  <div className="flex-1" />
-                  <a
-                    href={luma}
-                    rel="noopener"
-                    aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`}
-                    className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-md px-5 py-3 text-base font-bold transition ${featured ? "bg-[#e8a33d] text-[#2a1608] hover:bg-[#f2b455]" : "bg-[#2b1a10] text-[#fbf3e4] hover:bg-[#42291a]"}`}
-                  >
-                    {featured ? `Reserve ${t.name}` : `Get ${t.short}`} →
+          <EventTicketGrid tickets={event.tickets} render={(t, featured, tone) => (
+            <EventTicketCard
+              key={t.name} featured={featured} tone={tone}
+              label={t.name === table.name ? "The brunch" : featured ? "VIP · closest seat" : "Beyond brunch"}
+              name={t.name} tagline={t.tagline} price={formatUSD(t.price)} priceNote={t.upgradeNote}
+              audience={t.audience} inheritsFrom={t.inheritsFrom} includes={t.includes}
+              action={
+                <div className="mt-6">
+                  <a href={luma} rel="noopener" aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`} className={ticketActionClasses(tone)}>
+                    {t.name === table.name ? `Reserve ${t.name}` : `Get ${t.short}`} <span aria-hidden="true">→</span>
                   </a>
-                  <p className={`mt-2 text-center text-xs ${featured ? "text-[#fbf3e4]/75" : "text-[#6b4a33]"}`}>Opens Luma. Select {t.name} there.</p>
-                </article>
-              );
-            })}
-          </div>
+                  <p className={ticketHintClasses(tone)}>Opens Luma. Select {t.name} there.</p>
+                </div>
+              }
+            />
+          )} />
           <p className="mt-5 text-sm text-[#6b4a33]">Availability and checkout are handled on Luma, the same place for all three tickets.</p>
         </div>
       </section>

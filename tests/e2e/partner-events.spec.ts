@@ -67,10 +67,15 @@ test.describe("Men’s Brunch", () => {
     await expect(page.getByRole("link", { name: /Groundwork cohort/ })).toHaveAttribute("href", "/cohort");
   });
 
+  test("orders Brunch tiers by price with distinct colors", async ({ page }) => {
+    await page.goto(BRUNCH);
+    await checkTierLayout(page, "#tickets", ["Inner Council VIP", "The Sharpening Experience", "The Table"]);
+  });
+
   test("guests can open menu details and find the meal request cutoff", async ({ page }) => {
     await page.goto(BRUNCH);
     const menu = page.locator("#fogo");
-    await menu.getByText("Alternative entrées", { exact: true }).click();
+    await menu.locator("summary").filter({ hasText: "Alternative entrées" }).click();
     await expect(menu.getByText(/Branzino, salmon and cauliflower steak/)).toBeVisible();
     await expect(menu.getByText(/January 14 at 11:30 a\.m\. ET/)).toBeVisible();
     await expect(page.getByRole("link", { name: /Explore the Men’s Cabin Retreat/ })).toHaveCount(RETREAT_ON ? 1 : 0);
@@ -134,6 +139,24 @@ test("retreat is absent with the release flag off: route, index and sitemap", as
   expect(sitemap).not.toContain("cabin-retreat");
 });
 
+async function checkTierLayout(page: Page, section: string, headings: string[]) {
+  const cards = page.locator(`${section} article`);
+  await expect(cards.getByRole("heading")).toHaveText(headings);
+  const styles = await cards.evaluateAll(elements => elements.map(el => {
+    const { x, y } = el.getBoundingClientRect();
+    return { x, y, color: getComputedStyle(el).backgroundColor };
+  }));
+  expect(styles.map(s => s.color)).toEqual(["rgb(48, 32, 53)", "rgb(237, 246, 241)", "rgb(255, 241, 229)"]);
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    expect(styles[0].x).toBeLessThan(styles[1].x);
+    expect(styles[1].x).toBeLessThan(styles[2].x);
+    expect(styles[0].y).toBe(styles[2].y);
+  } else {
+    expect(styles[0].y).toBeLessThan(styles[1].y);
+    expect(styles[1].y).toBeLessThan(styles[2].y);
+  }
+}
+
 test.describe("Men’s Cabin Retreat", () => {
   test.skip(!RETREAT_ON, "retreat release flag is off");
   test("shows the weekend, rooms, inclusions, travel and registration status", async ({ page }) => {
@@ -155,9 +178,10 @@ test.describe("Men’s Cabin Retreat", () => {
   test("shows public Luma prices, approval terms and one booking destination", async ({ page, request }) => {
     await page.goto(RETREAT);
     const registration = page.locator("#registration");
+    await checkTierLayout(page, "#registration", ["Ultimate VIP Experience", "Executive · Private room", "Brotherhood · Shared room"]);
     const packages = registration.getByRole("article");
     await expect(packages).toHaveCount(3);
-    const pricesAndDeposits = [["$1,547", "$773.50"], ["$1,997", "$998.50"], ["$3,997", "$1,998.50"]];
+    const pricesAndDeposits = [["$3,997", "$1,998.50"], ["$1,997", "$998.50"], ["$1,547", "$773.50"]];
     for (let index = 0; index < pricesAndDeposits.length; index++) {
       const [price, deposit] = pricesAndDeposits[index];
       const card = packages.nth(index);
