@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ForestScene } from "@/components/events/ForestScene";
 import {
   COHOST_LINE,
   brunchEvent,
@@ -51,17 +50,21 @@ export function PartnerEventsIndex() {
             </p>
           </Link>
 
-          {/* Retreat: cool forest, firelight */}
+          {/* Retreat: the same property photo as the detail page */}
           {showRetreat && (
             <Link
               href={partnerEventPath(retreatEvent)}
               aria-label={`Men’s Cabin Retreat, ${retreatEvent.dateLabel}. Request to join on Luma`}
               className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-2xl bg-[#0b1f1a] p-6 text-[#fbf3e4] sm:p-8"
             >
-              <div aria-hidden="true" className="absolute inset-0 -z-20 transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                <ForestScene variant="dusk" fire stars />
-              </div>
-              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1f1a] via-[#0b1f1a]/55 to-transparent" />
+              <Image
+                src="/images/events/cabin-retreat/lakeside-sunset.webp"
+                alt=""
+                fill
+                sizes="(min-width: 1200px) 560px, (min-width: 768px) 50vw, 100vw"
+                className="-z-20 object-cover object-[61%_center] transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+              <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#0b1f1a] via-[#0b1f1a]/85 via-[43%] to-[#0b1f1a]/5" />
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f2a65a]">{retreatEvent.dateLabel} · North Georgia</p>
               <h3 className="mt-2 font-serif text-4xl font-semibold leading-tight">Men’s Cabin Retreat</h3>
               <p className="mt-1 font-serif text-xl italic text-[#cfe6d6]">Friday to Sunday</p>
