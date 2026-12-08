@@ -85,10 +85,13 @@ export interface RetreatTicket {
   room: "shared" | "private" | "vip";
   price: number;
   minimumDeposit: number;
+  lumaTicketId: string;
+  features: readonly string[];
 }
 
 export interface RetreatEvent extends EventBase {
   kind: "retreat";
+  lumaEventId: string;
   region: string;
   /** "blocked" = not cleared for public launch: no prices, no booking CTA. */
   launchStatus: "blocked" | "open";
@@ -263,6 +266,7 @@ export const brunchEvent: BrunchEvent = {
 export const retreatEvent: RetreatEvent = {
   slug: "the-masculine-journey-cabin-retreat",
   kind: "retreat",
+  lumaEventId: "evt-wJIxUlHiqLsu4GF",
   name: "Men’s Cabin Retreat",
   tagline:
     "A weekend away in the North Georgia mountains: fire, meals, quiet and honest conversation with other men.",
@@ -331,9 +335,21 @@ export const retreatEvent: RetreatEvent = {
     "A 90-Day Personal Growth Plan",
   ],
   tickets: [
-    { name: "Brotherhood · Shared room", room: "shared", price: 1547, minimumDeposit: 773.50 },
-    { name: "Executive · Private room", room: "private", price: 1997, minimumDeposit: 998.50 },
-    { name: "Ultimate VIP Experience", room: "vip", price: 3997, minimumDeposit: 1998.50 },
+    {
+      name: "Brotherhood · Shared room", room: "shared", price: 1547, minimumDeposit: 773.50,
+      lumaTicketId: "ttype-0Z1sUKWruXWVb5L",
+      features: ["Your own designated bed in a shared room", "Round-trip group transportation from Atlanta", "All scheduled meals and retreat sessions", "Welcome gifts, Bible, leadership journal, and a 90-day growth plan"],
+    },
+    {
+      name: "Executive · Private room", room: "private", price: 1997, minimumDeposit: 998.50,
+      lumaTicketId: "ttype-XKsWA8sAXhB0kd2",
+      features: ["Everything in Brotherhood, plus your own private bedroom", "Personalized in-room hospitality", "In-room snacks and refreshments", "Priority room selection where available"],
+    },
+    {
+      name: "Ultimate VIP Experience", room: "vip", price: 3997, minimumDeposit: 1998.50,
+      lumaTicketId: "ttype-YmrXLVM7p0JqJbY",
+      features: ["Premium private bedroom and concierge support", "Private executive SUV from Atlanta and back, instead of group transportation", "Upgraded gifts, materials, and in-room refreshments", "Additional guest-speaker access and exclusive Inner Council conversations", "Priority wellness amenities where available"],
+    },
   ],
 };
 

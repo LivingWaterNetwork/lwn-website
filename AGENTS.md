@@ -288,3 +288,7 @@ voided one.
   frozen mid-send) so a failure is at least logged, but the underlying
   domain/consent configuration still needs to be verified outside the
   app.
+
+## Public events
+
+Use the [LWN event page standard](docs/event-page-standard.md) for event pages and ticketing QA.
