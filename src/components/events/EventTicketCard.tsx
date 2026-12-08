@@ -1,24 +1,23 @@
 import type { ReactNode } from "react";
 
 type TicketTone = "diamond" | "sapphire" | "gold" | "amethyst" | "jade";
-type TicketSurface = "charcoal" | "wood";
-const surfaces: Record<TicketSurface, string> = {
-  charcoal: "bg-[#282422]",
-  wood: "bg-[#2c251f]",
+const palettes: Record<TicketTone, { shell: string; accent: string; body: string }> = {
+  diamond: { shell: "border-[#778592] bg-[#e6ebef] text-[#202b36]", accent: "text-[#3c5062]", body: "text-[#324454]" },
+  sapphire: { shell: "border-[#5277a2] bg-[#173861] text-[#f1f7ff]", accent: "text-[#c2daf6]", body: "text-[#dfebfa]" },
+  gold: { shell: "border-[#9c7639] bg-[#dbc18a] text-[#352613]", accent: "text-[#523913]", body: "text-[#473214]" },
+  amethyst: { shell: "border-[#9476a2] bg-[#493654] text-[#faf1ff]", accent: "text-[#f2d7fb]", body: "text-[#f3e4fa]" },
+  jade: { shell: "border-[#629786] bg-[#254d40] text-[#f1fcf6]", accent: "text-[#bfe8d5]", body: "text-[#dbf3e8]" },
 };
-const palettes: Record<TicketTone, { edge: string; accent: string }> = {
-  diamond: { edge: "border-t-[#dfe6eb]", accent: "text-[#e7eef2]" },
-  sapphire: { edge: "border-t-[#6f98c6]", accent: "text-[#b5d2f1]" },
-  gold: { edge: "border-t-[#bd9655]", accent: "text-[#e4c585]" },
-  amethyst: { edge: "border-t-[#ae8abb]", accent: "text-[#dfc1ea]" },
-  jade: { edge: "border-t-[#79a693]", accent: "text-[#b0dfca]" },
-};
-const body = "text-[#e5ddd1]";
-export function ticketActionClasses() {
-  return `inline-flex min-h-12 w-full items-center justify-center gap-1 rounded-md px-5 py-3 text-center text-base font-bold transition bg-[#f5eee2] text-[#282422] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f5eee2]`;
+
+export function ticketActionClasses(tone: TicketTone) {
+  const light = tone === "diamond" || tone === "gold";
+  const skin = light
+    ? "bg-[#232a34] text-white hover:bg-[#353f4b] focus-visible:outline-[#232a34]"
+    : "bg-[#f5eee2] text-[#282422] hover:bg-white focus-visible:outline-[#f5eee2]";
+  return `inline-flex min-h-12 w-full items-center justify-center gap-1 rounded-md px-5 py-3 text-center text-base font-bold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 ${skin}`;
 }
-export function ticketHintClasses() {
-  return `mt-2 text-center text-xs ${body}`;
+export function ticketHintClasses(tone: TicketTone) {
+  return `mt-2 text-center text-xs ${palettes[tone].body}`;
 }
 export function EventTicketGrid<T extends { price: number }>({ tickets, render }: {
   tickets: readonly T[];
@@ -36,10 +35,9 @@ export function EventTicketGrid<T extends { price: number }>({ tickets, render }
 }
 
 export function EventTicketCard({
-  tone, surface, featured, label, name, tagline, price, priceNote, audience, inheritsFrom, includes, action,
+  tone, featured, label, name, tagline, price, priceNote, audience, inheritsFrom, includes, action,
 }: {
   tone: TicketTone;
-  surface: TicketSurface;
   featured: boolean;
   label: string;
   name: string;
@@ -52,9 +50,9 @@ export function EventTicketCard({
   action: ReactNode;
 }) {
   const color = palettes[tone];
-  const { accent, edge } = color;
+  const { accent, body } = color;
   return (
-    <article data-ticket-tone={tone} className={`flex flex-col rounded-2xl border border-t-4 border-[#81746a] p-6 text-[#fff8ee] sm:p-7 ${edge} ${surfaces[surface]}`}>
+    <article data-ticket-tone={tone} className={`flex flex-col rounded-2xl border border-t-4 p-6 sm:p-7 ${color.shell}`}>
       <p className={`text-xs font-extrabold uppercase tracking-[0.18em] ${accent}`}>{label}</p>
       <h3 className="mt-2 font-serif text-3xl font-semibold leading-tight">{name}</h3>
       {tagline && <p className={`mt-1 ${body}`}>{tagline}</p>}
@@ -62,7 +60,7 @@ export function EventTicketCard({
       {priceNote && <p className={`mt-2 text-sm font-bold ${accent}`}>{priceNote}</p>}
       {audience && <p className={`mt-3 text-[15px] leading-snug ${body}`}>{audience}</p>}
       <details className="group mt-5" open={featured}>
-        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold border-[#81746a]`}>
+        <summary className={`flex min-h-11 cursor-pointer list-none items-center justify-between border-t pt-3 text-sm font-bold border-current/30`}>
           <span>What’s included</span>
           <span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
         </summary>

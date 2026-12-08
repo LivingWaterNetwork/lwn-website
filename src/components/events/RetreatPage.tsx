@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
 import { EventGallery } from "@/components/events/EventGallery";
-import { RetreatTicketCheckout } from "@/components/events/RetreatTicketCheckout";
+import { EventTicketCheckout } from "@/components/events/EventTicketCheckout";
 import { StickyTicketBar } from "@/components/events/StickyTicketBar";
 import { type PartnerEventImage, type RetreatEvent, EVENTS_CONTACT_EMAIL, formatUSD } from "@/lib/partner-events";
 
@@ -241,12 +241,20 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           </div>
           <EventTicketGrid tickets={event.tickets} render={(ticket, featured, tone) => (
             <EventTicketCard
-              key={ticket.name} featured={featured} tone={tone} surface="wood"
+              key={ticket.name} featured={featured} tone={tone}
               label={ticket.room === "shared" ? "Shared room" : ticket.room === "vip" ? "Private SUV · VIP" : "Private room"}
               name={ticket.name} price={formatUSD(ticket.price)}
               priceNote={`Full price · ${depositUSD.format(ticket.minimumDeposit)} minimum deposit`}
               includes={ticket.features}
-              action={<RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} actionClassName={ticketActionClasses()} hintClassName={ticketHintClasses()} />}
+              action={
+                <div className="mt-auto pt-5">
+                  <EventTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId}
+                    lumaUrl={event.lumaUrl} actionClassName={ticketActionClasses(tone)} hintClassName={ticketHintClasses(tone)}
+                    ariaLabel={`Request ${ticket.name}`}>
+                    Request this package <span aria-hidden="true">→</span>
+                  </EventTicketCheckout>
+                </div>
+              }
             />
           )} />
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">

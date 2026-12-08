@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { EventTicketCheckout } from "./EventTicketCheckout";
 
 /**
  * Mobile-only bottom bar with the one ticket action. Appears once the hero has
@@ -9,6 +10,7 @@ import { useEffect, useState } from "react";
  */
 export function StickyTicketBar({
   href,
+  checkout,
   label,
   detail,
   heroId,
@@ -17,6 +19,7 @@ export function StickyTicketBar({
   theme,
 }: {
   href: string;
+  checkout?: { name: string; ticketId: string; eventId: string; lumaUrl: string };
   label: string;
   detail: string;
   heroId: string;
@@ -51,6 +54,8 @@ export function StickyTicketBar({
       ? "bg-[#e8a33d] text-[#2a1608]"
       : "bg-[#f2a65a] text-[#2a1608]";
 
+  const actionClassName = `inline-flex min-h-11 shrink-0 items-center rounded-md px-5 text-sm font-bold ${btn}`;
+
   return (
     <div
       aria-hidden={!show}
@@ -58,14 +63,16 @@ export function StickyTicketBar({
     >
       <div className="mx-auto flex max-w-md items-center justify-between gap-3">
         <p className="text-sm font-semibold leading-tight">{detail}</p>
-        <a
+        {checkout ? (
+          <EventTicketCheckout {...checkout} ariaLabel={label} tabIndex={show ? 0 : -1} actionClassName={actionClassName}>{label}</EventTicketCheckout>
+        ) : <a
           href={href}
           tabIndex={show ? 0 : -1}
           {...(external ? { rel: "noopener" } : {})}
-          className={`inline-flex min-h-11 shrink-0 items-center rounded-md px-5 text-sm font-bold ${btn}`}
+          className={actionClassName}
         >
           {label}
-        </a>
+        </a>}
       </div>
     </div>
   );

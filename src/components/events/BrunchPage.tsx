@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
 import { EventGallery } from "@/components/events/EventGallery";
+import { EventTicketCheckout } from "@/components/events/EventTicketCheckout";
 import { StickyTicketBar } from "@/components/events/StickyTicketBar";
 import {
   type BrunchEvent,
@@ -37,13 +38,16 @@ function StepLabel({ n, children }: { n: string; children: string }) {
 export function BrunchPage({ event }: { event: BrunchEvent }) {
   const [table, ...upgrades] = event.tickets;
   const luma = event.lumaUrl;
+  const tableCheckout = { name: table.name, ticketId: table.lumaTicketId, eventId: event.lumaEventId, lumaUrl: luma };
+  const tableLabel = `Reserve ${table.name} · ${formatUSD(table.price)}`;
 
   return (
     <div data-event-page="brunch" className="bg-[#f6ecdc] pb-20 text-[#2b1a10] md:pb-0">
       <StickyTicketBar
         href={luma}
-        label={`Reserve ${table.name} · ${formatUSD(table.price)}`}
-        detail={`Opens Luma · select ${table.name} there`}
+        label={tableLabel}
+        detail="Checkout opens here"
+        checkout={tableCheckout}
         heroId="brunch-hero"
         endId="tickets"
         theme="amber"
@@ -98,15 +102,13 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             </p>
 
             <div className="ev-rise mt-4 sm:mt-7 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--ev-delay": "380ms" } as React.CSSProperties}>
-              <a href={luma} rel="noopener" className={CTA}>
-                Reserve {table.name} · {formatUSD(table.price)}
-              </a>
+              <EventTicketCheckout {...tableCheckout} ariaLabel={tableLabel} actionClassName={CTA}>{tableLabel}</EventTicketCheckout>
               <a href="#fogo" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#f3d9a6] underline underline-offset-4">
                 What’s on the table ↓
               </a>
             </div>
             <p className="ev-rise mt-3 text-sm text-[#fbf3e4]/80" style={{ "--ev-delay": "420ms" } as React.CSSProperties}>
-              Opens Luma. Select {table.name} there. Upgrades: {upgrades.map((u) => formatUSD(u.price)).join(" and ")}.
+              Checkout opens here. Upgrades: {upgrades.map((u) => formatUSD(u.price)).join(" and ")}.
             </p>
 
             <dl className="ev-rise mt-8 hidden grid-cols-4 gap-x-6 border-t border-[#fbf3e4]/25 pt-5 sm:grid" style={{ "--ev-delay": "320ms" } as React.CSSProperties}>
@@ -308,26 +310,27 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             <h2 id="tickets-heading" className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
               Three ways to take a seat
             </h2>
-            <p className="max-w-sm text-[#4a3321]">Every ticket includes the churrasco brunch. Tickets are sold on Luma, where you’ll confirm which one you want.</p>
+            <p className="max-w-sm text-[#4a3321]">Every ticket includes the churrasco brunch. Choose your ticket and check out right here, powered by Luma.</p>
           </div>
 
           <EventTicketGrid tickets={event.tickets} render={(t, featured, tone) => (
             <EventTicketCard
-              key={t.name} featured={featured} tone={tone} surface="charcoal"
+              key={t.name} featured={featured} tone={tone}
               label={t.name === table.name ? "The brunch" : featured ? "VIP · closest seat" : "Beyond brunch"}
               name={t.name} tagline={t.tagline} price={formatUSD(t.price)} priceNote={t.upgradeNote}
               audience={t.audience} inheritsFrom={t.inheritsFrom} includes={t.includes}
               action={
                 <div className="mt-6">
-                  <a href={luma} rel="noopener" aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`} className={ticketActionClasses()}>
+                  <EventTicketCheckout name={t.name} eventId={event.lumaEventId} ticketId={t.lumaTicketId}
+                    lumaUrl={luma} actionClassName={ticketActionClasses(tone)} hintClassName={ticketHintClasses(tone)}
+                    ariaLabel={`Choose ${t.name}, ${formatUSD(t.price)}`}>
                     {t.name === table.name ? `Reserve ${t.name}` : `Get ${t.short}`} <span aria-hidden="true">→</span>
-                  </a>
-                  <p className={ticketHintClasses()}>Opens Luma. Select {t.name} there.</p>
+                  </EventTicketCheckout>
                 </div>
               }
             />
           )} />
-          <p className="mt-5 text-sm text-[#6b4a33]">Availability and checkout are handled on Luma, the same place for all three tickets.</p>
+          <p className="mt-5 text-sm text-[#6b4a33]">Checkout not loading or prefer Apple Pay? <a href={luma} className="font-semibold underline underline-offset-2">Open directly on Luma</a>.</p>
         </div>
       </section>
 

@@ -26,6 +26,7 @@ export interface PartnerEventImage {
 
 export interface BrunchTicket {
   name: string;
+  lumaTicketId: string;
   /** Short label for buttons. */
   short: string;
   price: number;
@@ -63,6 +64,7 @@ interface EventBase {
 
 export interface BrunchEvent extends EventBase {
   kind: "brunch";
+  lumaEventId: string;
   venue: string;
   neighborhood: string;
   address: string;
@@ -186,10 +188,12 @@ export const brunchEvent: BrunchEvent = {
   neighborhood: "Buckhead, Atlanta",
   address: "3101 Piedmont Rd NE, Atlanta, GA 30305",
   lumaUrl: "https://luma.com/ba95rg79",
+  lumaEventId: "evt-dtXTywOgIyP1d0U",
   priceFrom: 85,
   tickets: [
     {
       name: "The Table",
+      lumaTicketId: "ttype-DMtT7lHongwnjOT",
       short: "The Table",
       price: 85,
       tagline: "Your seat at the table.",
@@ -204,6 +208,7 @@ export const brunchEvent: BrunchEvent = {
     },
     {
       name: "The Sharpening Experience",
+      lumaTicketId: "ttype-6e5J8IOnV8Mf93G",
       short: "Sharpening",
       price: 149,
       tagline: "Take the conversation past Saturday.",
@@ -222,6 +227,7 @@ export const brunchEvent: BrunchEvent = {
     },
     {
       name: "Inner Council VIP",
+      lumaTicketId: "ttype-2w9AQ6svvBvd3rP",
       short: "Inner Council VIP",
       price: 249,
       tagline: "The closest seat, and a private conversation.",
