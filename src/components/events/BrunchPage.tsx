@@ -313,16 +313,16 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
 
           <EventTicketGrid tickets={event.tickets} render={(t, featured, tone) => (
             <EventTicketCard
-              key={t.name} featured={featured} tone={tone}
+              key={t.name} featured={featured} tone={tone} surface="charcoal"
               label={t.name === table.name ? "The brunch" : featured ? "VIP · closest seat" : "Beyond brunch"}
               name={t.name} tagline={t.tagline} price={formatUSD(t.price)} priceNote={t.upgradeNote}
               audience={t.audience} inheritsFrom={t.inheritsFrom} includes={t.includes}
               action={
                 <div className="mt-6">
-                  <a href={luma} rel="noopener" aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`} className={ticketActionClasses(tone)}>
+                  <a href={luma} rel="noopener" aria-label={`Choose ${t.name}, ${formatUSD(t.price)}, on Luma`} className={ticketActionClasses()}>
                     {t.name === table.name ? `Reserve ${t.name}` : `Get ${t.short}`} <span aria-hidden="true">→</span>
                   </a>
-                  <p className={ticketHintClasses(tone)}>Opens Luma. Select {t.name} there.</p>
+                  <p className={ticketHintClasses()}>Opens Luma. Select {t.name} there.</p>
                 </div>
               }
             />

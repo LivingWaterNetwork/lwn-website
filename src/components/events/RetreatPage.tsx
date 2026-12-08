@@ -241,12 +241,12 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           </div>
           <EventTicketGrid tickets={event.tickets} render={(ticket, featured, tone) => (
             <EventTicketCard
-              key={ticket.name} featured={featured} tone={tone}
+              key={ticket.name} featured={featured} tone={tone} surface="wood"
               label={ticket.room === "shared" ? "Shared room" : ticket.room === "vip" ? "Private SUV · VIP" : "Private room"}
               name={ticket.name} price={formatUSD(ticket.price)}
               priceNote={`Full price · ${depositUSD.format(ticket.minimumDeposit)} minimum deposit`}
               includes={ticket.features}
-              action={<RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} actionClassName={ticketActionClasses(tone)} hintClassName={ticketHintClasses(tone)} />}
+              action={<RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} actionClassName={ticketActionClasses()} hintClassName={ticketHintClasses()} />}
             />
           )} />
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">

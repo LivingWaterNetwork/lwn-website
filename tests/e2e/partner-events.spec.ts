@@ -144,9 +144,12 @@ async function checkTierLayout(page: Page, section: string, headings: string[]) 
   await expect(cards.getByRole("heading")).toHaveText(headings);
   const styles = await cards.evaluateAll(elements => elements.map(el => {
     const { x, y } = el.getBoundingClientRect();
-    return { x, y, color: getComputedStyle(el).backgroundColor };
+    const styles = getComputedStyle(el);
+    return { x, y, surface: styles.backgroundColor, edge: styles.borderTopColor, tone: el.getAttribute("data-ticket-tone") };
   }));
-  expect(styles.map(s => s.color)).toEqual(["rgb(48, 32, 53)", "rgb(237, 246, 241)", "rgb(255, 241, 229)"]);
+  expect(styles.map(s => s.tone)).toEqual(["diamond", "sapphire", "gold"]);
+  expect(styles.map(s => s.edge)).toEqual(["rgb(223, 230, 235)", "rgb(111, 152, 198)", "rgb(189, 150, 85)"]);
+  expect(new Set(styles.map(s => s.surface))).toEqual(new Set([section === "#tickets" ? "rgb(40, 36, 34)" : "rgb(44, 37, 31)"]));
   if ((page.viewportSize()?.width ?? 0) >= 1024) {
     expect(styles[0].x).toBeLessThan(styles[1].x);
     expect(styles[1].x).toBeLessThan(styles[2].x);
