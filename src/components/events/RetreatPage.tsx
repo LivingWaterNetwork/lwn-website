@@ -1,10 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
-import { ForestScene } from "@/components/events/ForestScene";
+import { EventGallery } from "@/components/events/EventGallery";
 import { StickyTicketBar } from "@/components/events/StickyTicketBar";
-import { type RetreatEvent, EVENTS_CONTACT_EMAIL, formatUSD } from "@/lib/partner-events";
+import { type PartnerEventImage, type RetreatEvent, EVENTS_CONTACT_EMAIL, formatUSD } from "@/lib/partner-events";
 
 const rise = (ms: number) => ({ "--ev-delay": `${ms}ms` }) as React.CSSProperties;
+
+// Property photos shown on the co-host’s retreat page. No bedroom
+// photos were identified in this set, so room cards keep their diagrams.
+const propertyPhotos = [
+  { src: "/images/events/cabin-retreat/lakeside-sunset.webp", alt: "Lakeside cabin and pool terrace at sunset", caption: "The property at sunset", position: "61% center" },
+  { src: "/images/events/cabin-retreat/covered-terrace.webp", alt: "Covered terrace with cushioned seating overlooking the water", caption: "Covered lakeside terrace" },
+  { src: "/images/events/cabin-retreat/kitchen.webp", alt: "Open kitchen with a large island and dining space beyond", caption: "Kitchen and dining space" },
+  { src: "/images/events/cabin-retreat/cabin-at-dusk.webp", alt: "The illuminated cabin seen from the water at dusk", caption: "Cabin exterior at dusk" },
+  { src: "/images/events/cabin-retreat/outdoor-lounge.webp", alt: "Outdoor lounge with seating and a lake view", caption: "Outdoor lounge" },
+  { src: "/images/events/cabin-retreat/games-room.webp", alt: "Games room with table football and arcade games", caption: "Games room" },
+] as const satisfies readonly PartnerEventImage[];
+
+const dayPhotos = [propertyPhotos[3], propertyPhotos[2], propertyPhotos[4]] as const;
 
 function RoomGlyph({ id }: { id: "shared" | "private" | "vip" }) {
   const bed = (x: number) => (
@@ -40,10 +54,10 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
 
       {/* ───────────── HERO ───────────── */}
       <section id="retreat-hero" aria-labelledby="retreat-title" className="relative isolate overflow-hidden bg-[#0b1f1a] text-[#fbf3e4]">
-        <div aria-hidden="true" className="ev-drift absolute inset-0 -z-20">
-          <ForestScene variant="dusk" fire stars />
+        <div aria-hidden="true" className="absolute inset-0 -z-20">
+          <Image src={propertyPhotos[0].src} alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: propertyPhotos[0].position }} />
         </div>
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b1f1a]/80 via-[#0b1f1a]/20 to-[#0b1f1a]/60" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-[#0b1f1a]/90 via-[#0b1f1a]/55 to-[#0b1f1a]/75" />
 
         <div className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col px-5 pb-10 pt-8 sm:px-6 md:min-h-[680px] md:pb-14">
           <Link href="/events" className="ev-rise inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#cfe6d6] underline-offset-4 hover:underline">
@@ -87,8 +101,16 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
                 See the weekend ↓
               </a>
             </div>
-            <p className="mt-4 text-center text-xs text-[#fbf3e4]/80">Illustrated artwork. Not a photograph of the property.</p>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cabin-photos-heading" className="bg-[#10302a] px-5 py-14 text-[#fbf3e4] sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#f2a65a]">The setting</p>
+          <h2 id="cabin-photos-heading" className="mt-3 font-serif text-4xl font-semibold md:text-5xl">A look inside the retreat</h2>
+          <p className="mb-7 mt-4 max-w-2xl text-[#fbf3e4]/90">See the cabin, the spaces we’ll share, and the view from the terrace.</p>
+          <EventGallery images={propertyPhotos} tone="forest" label="Retreat property photos" />
         </div>
       </section>
 
@@ -107,7 +129,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             {event.days.map((d, i) => (
               <li key={d.day} className="relative flex flex-col overflow-hidden rounded-2xl bg-[#fbf7ee] shadow-sm ring-1 ring-[#10261f]/10">
                 <div className="relative aspect-[16/9] overflow-hidden bg-[#0b1f1a]">
-                  <ForestScene variant={d.scene} fire={d.scene === "dusk"} stars={d.scene === "dusk"} />
+                  <Image src={(dayPhotos[i] ?? propertyPhotos[0]).src} alt="" fill sizes="(min-width: 768px) 360px, 100vw" className="object-cover" />
                   <p className="absolute left-4 top-3 rounded-full bg-[#0b1f1a]/80 px-3 py-1 text-xs font-extrabold uppercase tracking-[0.16em] text-[#fbf3e4]">
                     <span aria-hidden="true">{i + 1} · </span>{d.day}
                   </p>
