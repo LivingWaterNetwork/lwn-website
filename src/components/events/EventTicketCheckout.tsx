@@ -1,21 +1,27 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 
-export function RetreatTicketCheckout({
+export function EventTicketCheckout({
   name,
   ticketId,
   eventId,
   lumaUrl,
   actionClassName,
   hintClassName,
+  ariaLabel,
+  tabIndex,
+  children,
 }: {
   name: string;
   ticketId: string;
   eventId: string;
   lumaUrl: string;
   actionClassName: string;
-  hintClassName: string;
+  hintClassName?: string;
+  ariaLabel: string;
+  tabIndex?: number;
+  children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -36,24 +42,25 @@ export function RetreatTicketCheckout({
   }
 
   return (
-    <div className="mt-auto pt-5">
+    <>
       <button
         ref={opener}
         type="button"
         aria-haspopup="dialog"
         onClick={showCheckout}
         className={actionClassName}
-        aria-label={`Request ${name}`}
+        aria-label={ariaLabel}
+        tabIndex={tabIndex}
       >
-        Request this package <span aria-hidden="true">→</span>
+        {children}
       </button>
-      <p className={hintClassName}>Opens Luma checkout on this page.</p>
+      {hintClassName && <p className={hintClassName}>Secure checkout opens here.</p>}
       <noscript><a href={lumaUrl}>Open checkout on Luma</a></noscript>
       <dialog
         ref={dialog}
         onClose={onClose}
         aria-labelledby={titleId}
-        className="m-auto w-[95vw] max-w-xl overflow-y-auto rounded-xl border border-[#10261f]/20 bg-[#fbf7ee] p-0 text-[#10261f] backdrop:bg-[#060f1a]/75"
+        className="m-auto max-h-[92dvh] w-[95vw] max-w-xl overflow-y-auto rounded-sm border border-[#10261f]/20 bg-[#fbf7ee] p-0 text-[#10261f] backdrop:bg-[#060f1a]/75"
       >
         <header className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-[#10261f]/15 bg-[#fbf7ee] px-4 py-2">
           <h3 id={titleId} className="text-base font-bold">{name}</h3>
@@ -66,13 +73,13 @@ export function RetreatTicketCheckout({
             src={embed.toString()}
             title={`Secure Luma checkout for ${name}`}
             allow="payment"
-            className="block h-[min(64dvh,590px)] w-full border-0 bg-white"
+            className="block h-[min(74dvh,650px)] w-full border-0 bg-white"
           />
         )}
         <p className="px-4 py-3 text-sm">
-          Need Apple Pay? <a href={lumaUrl} className="font-semibold underline">Open directly on Luma</a>.
+          Checkout not loading or prefer Apple Pay? <a href={lumaUrl} className="font-semibold underline">Open directly on Luma</a>.
         </p>
       </dialog>
-    </div>
+    </>
   );
 }

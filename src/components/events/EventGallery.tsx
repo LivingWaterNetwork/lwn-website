@@ -87,7 +87,7 @@ export function EventGallery({
     }
   }
 
-  const btn = `inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-semibold transition aria-disabled:opacity-40 ${t.btn}`;
+  const btn = `inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm border px-4 text-sm font-semibold transition aria-disabled:opacity-40 ${t.btn}`;
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label}>
@@ -106,7 +106,7 @@ export function EventGallery({
             className="w-[78%] shrink-0 snap-start sm:w-[400px] lg:w-[420px]"
           >
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-black/30">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-black/30">
                 <Image
                   src={image.src}
                   alt={image.alt}

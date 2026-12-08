@@ -43,16 +43,16 @@ test.describe("Men’s Brunch", () => {
     await expect(hero.getByText(/Buckhead/).locator("visible=true").first()).toBeVisible();
     await expect(hero.getByText(/11:30 a\.m\./).locator("visible=true").first()).toBeVisible();
     // The ticket action is in view without scrolling.
-    const cta = hero.getByRole("link", { name: /Reserve The Table · \$85/ });
+    const cta = hero.getByRole("button", { name: /Reserve The Table · \$85/ });
     await expect(cta).toBeInViewport();
-    // Every ticket link goes to the same signed-out public Luma page.
-    const hrefs = await page.locator('a[href*="luma.com"]').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
-    expect(hrefs.length).toBeGreaterThanOrEqual(4);
+    // Only the direct fallback is a Luma link; primary ticket actions are buttons.
+    const hrefs = await page.locator('a[href*="luma.com"]:visible').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).href));
+    expect(hrefs).toHaveLength(1);
     expect(new Set(hrefs)).toEqual(new Set(["https://luma.com/ba95rg79"]));
-    await expect(page.locator("[data-event-page] form, [data-event-page] iframe")).toHaveCount(0);
+    await expect(page.locator("[data-event-page] iframe")).toHaveCount(0);
     for (const price of ["$85", "$149", "$249"]) await expect(page.locator("#tickets").getByText(price, { exact: true })).toBeVisible();
     await expect(page.getByText(/approval/i)).toHaveCount(0);
-    await expect(hero.getByText(/Opens Luma\. Select The Table there\./)).toBeVisible();
+    await expect(hero.getByText(/Checkout opens here/)).toBeVisible();
     await expect(page.getByText(/Fogo de Chão Buckhead/).first()).toBeVisible();
     await noMalchutLinks(page);
     await noHorizontalOverflow(page);
@@ -62,7 +62,7 @@ test.describe("Men’s Brunch", () => {
     await page.goto(BRUNCH);
     await expect(page.getByText(/most popular/i)).toHaveCount(0);
     await expect(page.locator("#tickets").getByText("+$64 over The Table")).toBeVisible();
-    await expect(page.locator("#tickets").getByText(/Opens Luma\. Select The Sharpening Experience there\./)).toBeVisible();
+    await expect(page.locator("#tickets").getByRole("button", { name: "Choose The Sharpening Experience, $149" })).toBeVisible();
     await expect(page.getByRole("link", { name: /Iron Sharpening Iron: mentorship/ })).toHaveAttribute("href", "/programs/mentorship");
     await expect(page.getByRole("link", { name: /Groundwork cohort/ })).toHaveAttribute("href", "/cohort");
   });
@@ -70,6 +70,40 @@ test.describe("Men’s Brunch", () => {
   test("orders Brunch tiers by price with distinct colors", async ({ page }) => {
     await page.goto(BRUNCH);
     await checkTierLayout(page, "#tickets", ["Inner Council VIP", "The Sharpening Experience", "The Table"]);
+  });
+
+  test("opens the exact Brunch ticket in-page from hero, cards and mobile bar", async ({ page }) => {
+    await page.route("https://luma.com/embed/event/**", route =>
+      route.fulfill({ contentType: "text/html", body: "<h1>Checkout frame</h1>" }),
+    );
+    await page.goto(BRUNCH);
+    const table = "ttype-DMtT7lHongwnjOT";
+    const cases = [
+      { opener: page.locator("#brunch-hero").getByRole("button", { name: "Reserve The Table · $85" }), id: table },
+      { opener: page.locator("#tickets").getByRole("button", { name: "Choose The Table, $85" }), id: table },
+      { opener: page.locator("#tickets").getByRole("button", { name: "Choose The Sharpening Experience, $149" }), id: "ttype-6e5J8IOnV8Mf93G" },
+      { opener: page.locator("#tickets").getByRole("button", { name: "Choose Inner Council VIP, $249" }), id: "ttype-2w9AQ6svvBvd3rP" },
+    ];
+    if ((page.viewportSize()?.width ?? 0) < 768) {
+      await page.locator("#fogo").scrollIntoViewIfNeeded();
+      cases.unshift({
+        opener: page.locator(".fixed").getByRole("button", { name: "Reserve The Table · $85" }),
+        id: table,
+      });
+    }
+    for (const { opener, id } of cases) {
+      await opener.click();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      const frame = dialog.locator("iframe");
+      await expect(frame).toHaveAttribute("src", "https://luma.com/embed/event/evt-dtXTywOgIyP1d0U/simple?tt=" + id);
+      await expect(frame.contentFrame().getByRole("heading", { name: "Checkout frame" })).toBeVisible();
+      await expect(dialog.getByRole("link", { name: "Open directly on Luma" })).toHaveAttribute("href", "https://luma.com/ba95rg79");
+      expect(new URL(page.url()).pathname).toBe(BRUNCH);
+      await dialog.getByRole("button", { name: "Close" }).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(opener).toBeFocused();
+    }
   });
 
   test("guests can open menu details and find the meal request cutoff", async ({ page }) => {
@@ -144,9 +178,12 @@ async function checkTierLayout(page: Page, section: string, headings: string[]) 
   await expect(cards.getByRole("heading")).toHaveText(headings);
   const styles = await cards.evaluateAll(elements => elements.map(el => {
     const { x, y } = el.getBoundingClientRect();
-    return { x, y, color: getComputedStyle(el).backgroundColor };
+    const styles = getComputedStyle(el);
+    return { x, y, surface: styles.backgroundColor, edge: styles.borderTopColor, tone: el.getAttribute("data-ticket-tone") };
   }));
-  expect(styles.map(s => s.color)).toEqual(["rgb(48, 32, 53)", "rgb(237, 246, 241)", "rgb(255, 241, 229)"]);
+  expect(styles.map(s => s.tone)).toEqual(["diamond", "sapphire", "gold"]);
+  expect(styles.map(s => s.edge)).toEqual(["rgb(119, 133, 146)", "rgb(82, 119, 162)", "rgb(156, 118, 57)"]);
+  expect(styles.map(s => s.surface)).toEqual(["rgb(230, 235, 239)", "rgb(23, 56, 97)", "rgb(219, 193, 138)"]);
   if ((page.viewportSize()?.width ?? 0) >= 1024) {
     expect(styles[0].x).toBeLessThan(styles[1].x);
     expect(styles[1].x).toBeLessThan(styles[2].x);
