@@ -55,7 +55,7 @@ export function PartnerEventsIndex() {
           {showRetreat && (
             <Link
               href={partnerEventPath(retreatEvent)}
-              aria-label={`Men’s Cabin Retreat, ${retreatEvent.dateLabel}. Registration status pending`}
+              aria-label={`Men’s Cabin Retreat, ${retreatEvent.dateLabel}. Request to join on Luma`}
               className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-2xl bg-[#0b1f1a] p-6 text-[#fbf3e4] sm:p-8"
             >
               <div aria-hidden="true" className="absolute inset-0 -z-20 transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100">
@@ -67,7 +67,7 @@ export function PartnerEventsIndex() {
               <p className="mt-1 font-serif text-xl italic text-[#cfe6d6]">Friday to Sunday</p>
               <p className="mt-3 max-w-md leading-relaxed text-[#fbf3e4]/90">A weekend away: fire, meals, quiet and honest conversation with other men.</p>
               <p className="mt-5 inline-flex min-h-11 w-fit items-center rounded-md border border-[#f2a65a] px-5 text-sm font-bold text-[#f8c48c]">
-                See the weekend · registration status →
+                Explore the retreat · request a place →
               </p>
             </Link>
           )}

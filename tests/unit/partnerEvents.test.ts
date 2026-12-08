@@ -79,32 +79,34 @@ describe("Luma links", () => {
   });
 });
 
-describe("retreat (blocked from public launch)", () => {
-  it("is blocked, keeps the location private, and uses no property photos", () => {
-    expect(retreatEvent.launchStatus).toBe("blocked");
+describe("retreat (public Luma listing)", () => {
+  it("keeps the location private and uses no property photos", () => {
+    expect(retreatEvent.launchStatus).toBe("open");
     expect(retreatEvent.region).toBe("North Georgia mountains");
     expect(JSON.stringify(retreatEvent)).not.toMatch(/Blue Ridge|\/images\/events\/masculine-journey\/cabin/);
     const dir = join(process.cwd(), "public/images/events/masculine-journey");
     expect(readdirSync(dir).filter((f) => f.startsWith("cabin"))).toEqual([]);
   });
-  it("shows no price or deposit and carries no internal comparison", () => {
-    expect(JSON.stringify(retreatEvent)).not.toMatch(/\$\d/);
+  it("matches all four public Luma tickets and does not sell VIP", () => {
+    expect(retreatEvent.tickets.map((t) => [t.name, t.price, t.minimumDeposit])).toEqual([
+      ["Founding Brotherhood", 1447, 723.50],
+      ["Founding Executive", 1997, 998.50],
+      ["Standard Brotherhood", 1797, 898.50],
+      ["Standard Executive", 2297, 1148.50],
+    ]);
+    expect(retreatEvent.rooms.find((r) => r.id === "vip")?.inquiryOnly).toBe(true);
     expect("reviewNotes" in retreatEvent).toBe(false);
   });
-  it("is off everywhere unless PARTNER_RETREAT_PUBLIC=1, previews included", () => {
-    for (const env of ["production", "preview", "development"]) {
-      vi.stubEnv("VERCEL_ENV", env);
-      expect(isRetreatPublic()).toBe(false);
-      expect(visiblePartnerEvents().map((e) => e.kind)).toEqual(["brunch"]);
-      expect(getPartnerEvent(retreatEvent.slug)).toBeUndefined();
-    }
-    vi.unstubAllEnvs();
-    vi.stubEnv("PARTNER_RETREAT_PUBLIC", "1");
+  it("is public unless the flag is explicitly switched off", () => {
+    vi.stubEnv("PARTNER_RETREAT_PUBLIC", undefined);
     expect(isRetreatPublic()).toBe(true);
     expect(visiblePartnerEvents()).toHaveLength(2);
-    vi.unstubAllEnvs();
+    vi.stubEnv("PARTNER_RETREAT_PUBLIC", "0");
+    expect(isRetreatPublic()).toBe(false);
+    expect(visiblePartnerEvents().map((e) => e.kind)).toEqual(["brunch"]);
+    expect(getPartnerEvent(retreatEvent.slug)).toBeUndefined();
   });
-  it("keeps the intended Luma destination but never links it from the page source", () => {
+  it("uses the intended Luma destination without leaking private notes", () => {
     expect(retreatEvent.lumaUrl).toBe("https://luma.com/4yww86pq");
     const src = readFileSync(join(process.cwd(), "src/components/events/RetreatPage.tsx"), "utf8");
     expect(src).not.toMatch(/private-review|reviewNotes/);

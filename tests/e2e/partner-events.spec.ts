@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 const BRUNCH = "/events/the-masculine-journey-mens-brunch";
 const RETREAT = "/events/the-masculine-journey-cabin-retreat";
-// The retreat is off unless the server was started with PARTNER_RETREAT_PUBLIC=1.
-const RETREAT_ON = process.env.PARTNER_RETREAT_PUBLIC === "1";
+// Released unless explicitly disabled.
+const RETREAT_ON = process.env.PARTNER_RETREAT_PUBLIC !== "0";
 
 async function noHorizontalOverflow(page: Page) {
   const { sw, iw } = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
@@ -125,8 +125,8 @@ test("retreat is absent with the release flag off: route, index and sitemap", as
   expect(sitemap).not.toContain("cabin-retreat");
 });
 
-test.describe("Men’s Cabin Retreat (blocked from public launch; flag-on runs only)", () => {
-  test.skip(!RETREAT_ON, "retreat route is off by default");
+test.describe("Men’s Cabin Retreat", () => {
+  test.skip(!RETREAT_ON, "retreat release flag is off");
   test("shows the weekend, rooms, inclusions, travel and registration status", async ({ page }) => {
     await page.goto(RETREAT);
     await expect(page.getByRole("heading", { name: "Men’s Cabin Retreat", level: 1 })).toBeVisible();
@@ -134,27 +134,26 @@ test.describe("Men’s Cabin Retreat (blocked from public launch; flag-on runs o
     await expect(page.locator("#retreat-hero").getByText("Living Water Network", { exact: true })).toBeVisible();
     for (const d of ["Friday", "Saturday", "Sunday"]) await expect(page.locator("#weekend").getByText(new RegExp(`\\b${d}\\b`)).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Where you’ll sleep" })).toBeVisible();
-    await expect(page.getByText("Availability: being confirmed", { exact: true })).toBeVisible();
+    await expect(page.getByText("Inquiry only", { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Everything but the drive home" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Getting there" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Registration isn’t open here yet/ })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Request your place" })).toBeVisible();
     await expect(page.getByText(/exact location shared privately/)).toBeVisible();
     await noMalchutLinks(page);
     await noHorizontalOverflow(page);
   });
 
-  test("never shows a payable price, deposit, comparison or Luma link while blocked", async ({ page }) => {
+  test("shows public Luma prices, approval terms and one booking destination", async ({ page, request }) => {
     await page.goto(RETREAT);
-    const text = await page.evaluate(() => {
-      const clone = document.body.cloneNode(true) as HTMLElement;
-      clone.querySelectorAll("script, style").forEach((n) => n.remove());
-      return clone.textContent ?? "";
-    });
-    expect(text).not.toMatch(/\$\d/);
-    expect(text).not.toMatch(/Private review|Conflict|Founding|Not bookable/);
-    await expect(page.locator('a[href*="luma.com"]')).toHaveCount(0);
+    const registration = page.locator("#registration");
+    for (const price of ["$1,447", "$1,997", "$1,797", "$2,297"]) {
+      await expect(registration.getByText(price + " full price", { exact: true })).toBeVisible();
+    }
+    await expect(registration.getByText(/Host approval is required/)).toBeVisible();
+    await expect(registration.getByRole("link", { name: "Request to join on Luma" })).toHaveAttribute("href", "https://luma.com/4yww86pq");
+    await expect(page.locator('a[href*="luma.com"]')).toHaveCount(1);
     await expect(page.locator("[data-private-review]")).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    expect(await (await request.get("/sitemap.xml")).text()).toContain(RETREAT);
   });
 });
 

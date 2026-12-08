@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
 import { ForestScene } from "@/components/events/ForestScene";
 import { StickyTicketBar } from "@/components/events/StickyTicketBar";
-import { type RetreatEvent, EVENTS_CONTACT_EMAIL } from "@/lib/partner-events";
+import { type RetreatEvent, EVENTS_CONTACT_EMAIL, formatUSD } from "@/lib/partner-events";
 
 const rise = (ms: number) => ({ "--ev-delay": `${ms}ms` }) as React.CSSProperties;
 
@@ -24,14 +24,14 @@ function RoomGlyph({ id }: { id: "shared" | "private" | "vip" }) {
 }
 
 export function RetreatPage({ event }: { event: RetreatEvent }) {
-  const blocked = event.launchStatus === "blocked";
+  const depositUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   return (
     <div data-event-page="retreat" className="bg-[#efe8da] pb-20 text-[#10261f] md:pb-0">
       <StickyTicketBar
         href="#registration"
         external={false}
-        label="Registration status"
+        label="See retreat tickets"
         detail="Retreat · Feb 5–7, 2027"
         heroId="retreat-hero"
         endId="registration"
@@ -81,7 +81,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             <p className="mt-3 text-center text-sm text-[#fbf3e4]/90">{event.region} · exact location shared privately with confirmed guests</p>
             <div className="mt-5 flex flex-col items-center gap-2 sm:flex-row sm:justify-center sm:gap-3">
               <a href="#registration" className="inline-flex min-h-12 w-full items-center justify-center rounded-md bg-[#f2a65a] px-7 py-3 text-base font-bold text-[#2a1608] transition hover:bg-[#f8bb7d] sm:w-auto focus-visible:ring-[#f2a65a] focus-visible:ring-offset-[#0b1f1a]">
-                Check registration status
+                See retreat tickets
               </a>
               <a href="#weekend" className="inline-flex min-h-11 items-center text-sm font-semibold text-[#cfe6d6] underline underline-offset-4">
                 See the weekend ↓
@@ -146,7 +146,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
                 <p className="mt-2 flex-1 leading-relaxed text-[#fbf3e4]/90">{r.summary}</p>
                 <p className="mt-3 text-sm text-[#fbf3e4]/80">{r.detail}</p>
                 <p className="mt-5 inline-flex w-fit items-center rounded-full border border-[#f2a65a]/60 px-3 py-1 text-sm font-semibold text-[#f8c48c]">
-                  {r.inquiryOnly ? "Availability: being confirmed" : "Price: being confirmed"}
+                  {r.inquiryOnly ? "Inquiry only" : "See ticket options below"}
                 </p>
               </article>
             ))}
@@ -171,17 +171,9 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
               ))}
             </ul>
           </div>
-          <aside aria-labelledby="confirming-heading" className="self-start rounded-2xl border-2 border-dashed border-[#c47a22] bg-[#fff6e6] p-6">
-            <h3 id="confirming-heading" className="font-serif text-2xl font-semibold">Still being confirmed</h3>
-            <p className="mt-2 text-[#5a3a0c]">The hosts are finalizing these. We’ll show them here once they’re settled, not before.</p>
-            <ul className="mt-4 space-y-2">
-              {event.stillConfirming.map((x) => (
-                <li key={x} className="flex gap-3 font-semibold text-[#4a2f08]">
-                  <span aria-hidden="true">◌</span>
-                  <span>{x}</span>
-                </li>
-              ))}
-            </ul>
+          <aside aria-labelledby="booking-heading" className="self-start rounded-2xl border border-[#1f6b4f]/30 bg-[#fbf7ee] p-6">
+            <h3 id="booking-heading" className="font-serif text-2xl font-semibold">Before you request a place</h3>
+            <p className="mt-2 text-[#2f4a3f]">The hosts review requests on Luma. Check the current price, availability and payment terms there before submitting.</p>
           </aside>
         </div>
       </section>
@@ -194,7 +186,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           <div className="mt-6 divide-y divide-[#10261f]/15 border-y border-[#10261f]/15">
             {[
               ["Where is it?", `In the ${event.region}. We keep the exact address private. Confirmed guests receive it, with arrival instructions, directly from the hosts.`],
-              ["Is transportation provided?", "The hosts are confirming whether group transportation from Atlanta is available, and for which rooms. We’ll update this page rather than guess."],
+              ["Is transportation provided?", "Luma lists group transportation from Atlanta for all four ticket options. The hosts share pickup details with confirmed guests."],
               ["When do I arrive and leave?", "Arrive from 4:00 p.m. on Friday, February 5. The retreat closes at 10:30 a.m. on Sunday, February 7."],
               ["Who is hosting?", "Living Water Network and Malchut Impact Collective, as equal co-hosts."],
               ["Who do I ask?", `Write to ${EVENTS_CONTACT_EMAIL} and the Living Water Network team will reply.`],
@@ -214,48 +206,36 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
       {/* ───────────── REGISTRATION STATUS ───────────── */}
       <section id="registration" aria-labelledby="registration-heading" className="scroll-mt-4 px-5 py-16 sm:px-6 md:py-24">
         <div className="mx-auto max-w-4xl">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b4f]">Registration status</p>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b4f]">Tickets on Luma</p>
           <h2 id="registration-heading" className="mt-3 font-serif text-4xl font-semibold leading-tight md:text-5xl">
-            {blocked ? "Registration isn’t open here yet" : "Request your place"}
+            Request your place
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#2f4a3f]">
-            {blocked
-              ? "We’re confirming room options, prices and the deposit with the hosts so that what you read here matches what you’re asked to pay. Nothing on this page takes a payment."
-              : "Request a place on Luma. The hosts approve each request before any payment is taken."}
+            Choose a ticket on Luma. Host approval is required before payment is captured.
+            Prices are in USD. Check Luma for current availability and payment terms.
           </p>
-          <ul className="mt-8 divide-y divide-[#10261f]/12 rounded-2xl bg-[#fbf7ee] ring-1 ring-[#10261f]/10">
-            {[
-              ["Dates and times", "Confirmed", "ok"],
-              ["Room options and prices", "Being confirmed with the hosts", "wait"],
-              ["Deposit and payment schedule", "Being confirmed with the hosts", "wait"],
-              ["Transportation from Atlanta", "Being confirmed with the hosts", "wait"],
-              ["Request-to-join", blocked ? "Opens when the above are confirmed" : "Open on Luma", blocked ? "wait" : "ok"],
-            ].map(([k, v, s]) => (
-              <li key={k} className="flex items-start gap-3 p-4 sm:p-5">
-                <span
-                  aria-hidden="true"
-                  className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold ${s === "ok" ? "bg-[#1f6b4f] text-white" : "border-2 border-dashed border-[#c47a22] text-[#8a5410]"}`}
-                >
-                  {s === "ok" ? "✓" : ""}
-                </span>
-                <div className="flex-1">
-                  <p className="font-semibold">{k}</p>
-                  <p className="text-[#2f4a3f]">{v}</p>
-                </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            {event.tickets.map((ticket) => (
+              <li key={ticket.name} className="rounded-2xl bg-[#fbf7ee] p-5 ring-1 ring-[#10261f]/10">
+                <p className="text-sm font-semibold text-[#1f6b4f]">{ticket.room === "shared" ? "Shared room · designated bed" : "Private bedroom"}</p>
+                <h3 className="mt-2 font-serif text-2xl font-semibold">{ticket.name}</h3>
+                <p className="mt-3 text-xl font-semibold">{formatUSD(ticket.price)} full price</p>
+                <p className="mt-1 text-[#2f4a3f]">{depositUSD.format(ticket.minimumDeposit)} minimum deposit on Luma</p>
               </li>
             ))}
           </ul>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">
+            If you choose a deposit, Luma lists January 22, 2027 as the balance due date. Confirm how to pay any remainder with the hosts.
+          </p>
           <p className="mt-6">
             Questions in the meantime?{" "}
             <a className="font-semibold text-[#1f6b4f] underline underline-offset-2" href={`mailto:${EVENTS_CONTACT_EMAIL}?subject=Men%E2%80%99s%20Cabin%20Retreat`}>
               {EVENTS_CONTACT_EMAIL}
             </a>
           </p>
-          {!blocked && (
-            <a href={event.lumaUrl} rel="noopener" className="mt-6 inline-flex min-h-12 items-center rounded-md bg-[#1f6b4f] px-7 py-3 text-base font-bold text-white hover:bg-[#25805e]">
-              Request to join on Luma
-            </a>
-          )}
+          <a href={event.lumaUrl} rel="noopener" className="mt-6 inline-flex min-h-12 items-center rounded-md bg-[#1f6b4f] px-7 py-3 text-base font-bold text-white hover:bg-[#25805e]">
+            Request to join on Luma
+          </a>
         </div>
       </section>
     </div>

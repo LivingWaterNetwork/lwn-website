@@ -2,7 +2,7 @@
  * The Masculine Journey — co-hosted by Living Water Network and Malchut
  * Impact Collective. Two events, two personalities, one source of truth.
  *
- * Facts below were checked against the public Luma listings on 2026-12-07.
+ * Ticket prices were checked against the public Luma listings on December 7, 2026 (ET).
  * Unresolved retreat discrepancies live in a private handoff, never in code.
  */
 
@@ -81,6 +81,13 @@ export interface BrunchEvent extends EventBase {
   gallery: readonly PartnerEventImage[];
 }
 
+export interface RetreatTicket {
+  name: string;
+  room: "shared" | "private";
+  price: number;
+  minimumDeposit: number;
+}
+
 export interface RetreatEvent extends EventBase {
   kind: "retreat";
   region: string;
@@ -96,7 +103,7 @@ export interface RetreatEvent extends EventBase {
   }>;
   rooms: readonly RetreatRoom[];
   included: readonly string[];
-  stillConfirming: readonly string[];
+  tickets: readonly RetreatTicket[];
 }
 
 export type PartnerEvent = BrunchEvent | RetreatEvent;
@@ -267,7 +274,7 @@ export const retreatEvent: RetreatEvent = {
   timeLabel: "Friday 4:00 p.m. to Sunday 10:30 a.m. ET",
   lumaUrl: "https://luma.com/4yww86pq",
   region: "North Georgia mountains",
-  launchStatus: "blocked",
+  launchStatus: "open",
   days: [
     {
       day: "Friday",
@@ -311,36 +318,33 @@ export const retreatEvent: RetreatEvent = {
       id: "vip",
       name: "Ultimate VIP",
       summary: "Premium private accommodation with concierge-level support.",
-      detail: "Availability being confirmed with the hosts.",
+      detail: "Ask the hosts about availability. This is not a bookable ticket on Luma.",
       inquiryOnly: true,
     },
   ],
   included: [
     "Two nights, February 5–7",
     "Scheduled meals and hospitality",
+    "Group transportation from Atlanta",
     "Welcome gifts",
     "Bible and leadership journal",
     "Full retreat programming, including The Sharpening Table and Inner Council",
     "Outdoor activities",
     "A 90-Day Personal Growth Plan",
   ],
-  stillConfirming: [
-    "Group transportation from Atlanta",
-    "Final room options and prices",
-    "Deposit and payment schedule",
+  tickets: [
+    { name: "Founding Brotherhood", room: "shared", price: 1447, minimumDeposit: 723.50 },
+    { name: "Founding Executive", room: "private", price: 1997, minimumDeposit: 998.50 },
+    { name: "Standard Brotherhood", room: "shared", price: 1797, minimumDeposit: 898.50 },
+    { name: "Standard Executive", room: "private", price: 2297, minimumDeposit: 1148.50 },
   ],
 };
 
 export const partnerEvents: readonly PartnerEvent[] = [brunchEvent, retreatEvent];
 
-/**
- * The retreat is blocked from public launch until Luma matches the approved
- * room names, prices, deposit terms, VIP availability and transportation.
- * It is OFF everywhere (production, previews, local dev) unless
- * PARTNER_RETREAT_PUBLIC=1 is set explicitly.
- */
+/** Explicit opt-out for emergency builds; the approved Luma listing is open by default. */
 export function isRetreatPublic(): boolean {
-  return process.env.PARTNER_RETREAT_PUBLIC === "1";
+  return retreatEvent.launchStatus === "open" && process.env.PARTNER_RETREAT_PUBLIC !== "0";
 }
 
 export function visiblePartnerEvents(): readonly PartnerEvent[] {
