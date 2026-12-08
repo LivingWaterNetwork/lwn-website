@@ -7,11 +7,13 @@ export function RetreatTicketCheckout({
   ticketId,
   eventId,
   lumaUrl,
+  featured,
 }: {
   name: string;
   ticketId: string;
   eventId: string;
   lumaUrl: string;
+  featured: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -38,11 +40,12 @@ export function RetreatTicketCheckout({
         type="button"
         aria-haspopup="dialog"
         onClick={showCheckout}
-        className="min-h-12 w-full rounded-md bg-[#1f6b4f] px-4 py-3 text-sm font-bold text-white hover:bg-[#19583f]"
+        className={`min-h-12 w-full rounded-md px-5 py-3 text-base font-bold transition ${featured ? "bg-[#f2a65a] text-[#2a1608] hover:bg-[#f8bb7d]" : "bg-[#10261f] text-[#fbf7ee] hover:bg-[#234838]"}`}
         aria-label={`Request ${name}`}
       >
-        Request this package
+        Request this package <span aria-hidden="true">→</span>
       </button>
+      <p className={`mt-2 text-center text-xs ${featured ? "text-[#fbf7ee]/85" : "text-[#2f4a3f]"}`}>Opens Luma checkout on this page.</p>
       <noscript><a href={lumaUrl}>Open checkout on Luma</a></noscript>
       <dialog
         ref={dialog}

@@ -155,10 +155,20 @@ test.describe("Men’s Cabin Retreat", () => {
   test("shows public Luma prices, approval terms and one booking destination", async ({ page, request }) => {
     await page.goto(RETREAT);
     const registration = page.locator("#registration");
-    for (const price of ["$1,547", "$1,997", "$3,997"]) {
-      await expect(registration.getByText(price + " full price", { exact: true })).toBeVisible();
+    const packages = registration.getByRole("article");
+    await expect(packages).toHaveCount(3);
+    const pricesAndDeposits = [["$1,547", "$773.50"], ["$1,997", "$998.50"], ["$3,997", "$1,998.50"]];
+    for (let index = 0; index < pricesAndDeposits.length; index++) {
+      const [price, deposit] = pricesAndDeposits[index];
+      const card = packages.nth(index);
+      await expect(card.getByText(price, { exact: true })).toBeVisible();
+      await expect(card.getByText(`Full price · ${deposit} minimum deposit`, { exact: true })).toBeVisible();
+      const details = card.locator("details");
+      expect(await details.evaluate((element: HTMLDetailsElement) => element.open)).toBe(index === 0);
+      if (index > 0) await details.locator("summary").click();
+      await expect(card.getByRole("list")).toBeVisible();
     }
-    await expect(registration.getByText(/Host approval is required/)).toBeVisible();
+    await expect(registration.getByText(/the hosts must approve it before Luma captures payment/)).toBeVisible();
     await expect(registration.getByRole("link", { name: "Open directly on Luma" })).toHaveAttribute("href", "https://luma.com/4yww86pq");
     await expect(registration.getByText("In-room snacks and refreshments")).toBeVisible();
     await expect(registration.getByText("Additional guest-speaker access and exclusive Inner Council conversations")).toBeVisible();

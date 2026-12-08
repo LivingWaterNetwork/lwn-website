@@ -1,3 +1,4 @@
+import { EventTicketCard } from "./EventTicketCard";
 import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
@@ -230,26 +231,29 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
       <section id="registration" aria-labelledby="registration-heading" className="scroll-mt-4 px-5 py-16 sm:px-6 md:py-24">
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b4f]">Retreat packages</p>
-          <h2 id="registration-heading" className="mt-3 font-serif text-4xl font-semibold leading-tight md:text-5xl">
-            Request your place
-          </h2>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#2f4a3f]">
-            Compare the three packages below, then start your request right here. Luma handles checkout securely. Host approval is required before payment is captured.
-          </p>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="registration-heading" className="font-serif text-4xl font-semibold leading-tight md:text-5xl">
+              Request your place
+            </h2>
+            <p className="max-w-sm text-[#2f4a3f]">
+              Round-trip transportation is included with every package. Start your request here; the hosts must approve it before Luma captures payment.
+            </p>
+          </div>
+          <div className="mt-8 grid gap-5 lg:grid-cols-[1.25fr_1fr_1fr]">
             {event.tickets.map((ticket) => (
-              <li key={ticket.name} className="flex flex-col rounded-2xl bg-[#fbf7ee] p-5 ring-1 ring-[#10261f]/10">
-                <p className="text-sm font-semibold text-[#1f6b4f]">{ticket.room === "shared" ? "Shared room · designated bed" : ticket.room === "vip" ? "Premium private bedroom · private SUV" : "Private bedroom"}</p>
-                <h3 className="mt-2 font-serif text-2xl font-semibold">{ticket.name}</h3>
-                <p className="mt-3 text-xl font-semibold">{formatUSD(ticket.price)} full price</p>
-                <p className="mt-1 text-[#2f4a3f]">{depositUSD.format(ticket.minimumDeposit)} minimum deposit</p>
-                <ul className="mt-4 list-disc space-y-2 border-t border-[#10261f]/15 pl-5 pt-4 text-sm leading-relaxed text-[#2f4a3f]">
-                  {ticket.features.map((feature) => <li key={feature}>{feature}</li>)}
-                </ul>
-                <RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} />
-              </li>
+              <EventTicketCard
+                key={ticket.name}
+                tone="forest"
+                featured={ticket.room === "shared"}
+                label={ticket.room === "shared" ? "Start here · shared room" : ticket.room === "vip" ? "Private SUV · VIP" : "Private room"}
+                name={ticket.name}
+                price={formatUSD(ticket.price)}
+                priceNote={`Full price · ${depositUSD.format(ticket.minimumDeposit)} minimum deposit`}
+                includes={ticket.features}
+                action={<RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} featured={ticket.room === "shared"} />}
+              />
             ))}
-          </ul>
+          </div>
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">
             If you choose a deposit, Luma lists the balance due by 11:59 p.m. ET on January 22, 2027, and says the deposit is nonrefundable if you cancel. Follow the hosts’ instructions for paying the balance.
           </p>
