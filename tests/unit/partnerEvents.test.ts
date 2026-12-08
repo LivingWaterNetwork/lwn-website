@@ -60,6 +60,11 @@ describe("brunch (verified against Luma on 2026-12-07)", () => {
   it("does not promise a retreat credit", () => {
     expect(JSON.stringify(brunchEvent)).not.toMatch(/credit/i);
   });
+  it("leads with the dining room and keeps the food in the supporting gallery", () => {
+    expect(brunchEvent.hero.src).toMatch(/fogo-dining\.webp$/);
+    expect(brunchEvent.gallery.some((photo) => photo.src.endsWith("/fogo-churrasco.webp"))).toBe(true);
+    expect(brunchEvent.arrival.src).toMatch(/fogo-arrival\.webp$/);
+  });
   it("uses seven distinct photos that exist on disk, hero not repeated in the gallery", () => {
     const srcs = new Set([
       brunchEvent.hero, brunchEvent.arrival, brunchEvent.dining.large, brunchEvent.dining.detail,
