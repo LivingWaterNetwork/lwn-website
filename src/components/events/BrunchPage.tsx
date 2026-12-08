@@ -41,10 +41,10 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
       {/* ───────────── HERO ───────────── */}
       <section id="brunch-hero" aria-labelledby="brunch-title" className="relative isolate overflow-hidden bg-[#1a100b] text-[#fbf3e4]">
         <div aria-hidden="true" className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_75%_10%,rgba(232,163,61,0.35),transparent_60%),radial-gradient(ellipse_at_10%_100%,rgba(140,60,20,0.35),transparent_55%)]" />
-        {/* Venue first; the shade fades the photo into the title and ticket action. */}
+        {/* Keep the Fogo tower on the right; the text stays on a dark, predictable surface. */}
         <div
           aria-hidden="true"
-          className="ev-grain absolute inset-x-0 top-0 -z-10 h-[61%] [mask-image:linear-gradient(to_bottom,black_24%,transparent_99%)] md:inset-y-0 md:left-auto md:right-0 md:h-full md:w-[61%] md:[mask-image:linear-gradient(to_left,black_48%,transparent)]"
+          className="ev-grain absolute right-0 top-0 -z-10 h-[68%] w-[84%] [mask-image:linear-gradient(to_bottom,black_48%,transparent_99%)] md:inset-y-0 md:h-full md:w-[55%] md:[mask-image:linear-gradient(to_left,black_58%,transparent)]"
         >
           <Image
             src={event.hero.src}
@@ -52,11 +52,11 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
             fill
             priority
             quality={80}
-            sizes="(min-width: 768px) 61vw, 100vw"
+            sizes="(min-width: 768px) 55vw, 84vw"
             className="ev-grade object-cover"
             style={{ objectPosition: event.hero.position }}
           />
-          <div className="absolute inset-0 bg-[#1a100b]/35 md:bg-gradient-to-r md:from-[#1a100b]/75 md:to-[#1a100b]/20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#1a100b] via-[#1a100b]/65 to-[#1a100b]/15 md:from-[#1a100b]/65 md:via-[#1a100b]/25 md:to-transparent" />
         </div>
         <div className="mx-auto flex min-h-[calc(100svh-4.5rem)] max-w-6xl flex-col justify-end px-5 pb-10 pt-8 sm:px-6 md:min-h-[640px] md:pb-16">
           <Link href="/events" className="ev-rise inline-flex min-h-11 w-fit items-center text-sm font-semibold text-[#f3d9a6] underline-offset-4 hover:underline">
@@ -126,7 +126,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
                 fill
                 sizes="(min-width: 768px) 40vw, 90vw"
                 className="ev-grade object-cover"
-                style={{ objectPosition: "50% 0%" }}
+                style={{ objectPosition: event.arrival.position }}
               />
             </div>
             <figcaption className="mt-2 text-sm text-[#6b4a33]">Illustrative: {event.arrival.caption.toLowerCase()}.</figcaption>
