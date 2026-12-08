@@ -159,10 +159,37 @@ test.describe("Men’s Cabin Retreat", () => {
       await expect(registration.getByText(price + " full price", { exact: true })).toBeVisible();
     }
     await expect(registration.getByText(/Host approval is required/)).toBeVisible();
-    await expect(registration.getByRole("link", { name: "Request to join on Luma" })).toHaveAttribute("href", "https://luma.com/4yww86pq");
-    await expect(page.locator('a[href*="luma.com"]')).toHaveCount(1);
+    await expect(registration.getByRole("link", { name: "Open directly on Luma" })).toHaveAttribute("href", "https://luma.com/4yww86pq");
+    await expect(registration.getByText("In-room snacks and refreshments")).toBeVisible();
+    await expect(registration.getByText("Additional guest-speaker access and exclusive Inner Council conversations")).toBeVisible();
     await expect(page.locator("[data-private-review]")).toHaveCount(0);
     expect(await (await request.get("/sitemap.xml")).text()).toContain(RETREAT);
+  });
+
+  test("opens the correct Luma embed in place and restores focus for all three packages", async ({ page }) => {
+    await page.route("https://luma.com/embed/event/**", route =>
+      route.fulfill({ contentType: "text/html", body: "<h1>Checkout frame</h1>" }),
+    );
+    await page.goto(RETREAT);
+    const registration = page.locator("#registration");
+    const packages = [
+      ["Brotherhood · Shared room", "ttype-0Z1sUKWruXWVb5L"],
+      ["Executive · Private room", "ttype-XKsWA8sAXhB0kd2"],
+      ["Ultimate VIP Experience", "ttype-YmrXLVM7p0JqJbY"],
+    ];
+    for (const [name, id] of packages) {
+      const opener = registration.getByRole("button", { name: "Request " + name, exact: true });
+      await opener.click();
+      const dialog = page.getByRole("dialog", { name });
+      await expect(dialog).toBeVisible();
+      const frame = dialog.locator("iframe");
+      await expect(frame).toHaveAttribute("src", "https://luma.com/embed/event/evt-wJIxUlHiqLsu4GF/simple?tt=" + id);
+      await expect(frame.contentFrame().getByRole("heading", { name: "Checkout frame" })).toBeVisible();
+      expect(new URL(page.url()).pathname).toBe(RETREAT);
+      await dialog.getByRole("button", { name: "Close" }).click();
+      await expect(dialog).toHaveCount(0);
+      await expect(opener).toBeFocused();
+    }
   });
 });
 

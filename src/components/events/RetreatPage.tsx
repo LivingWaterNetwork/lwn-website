@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CoHostLockup } from "@/components/events/CoHostLockup";
 import { EventGallery } from "@/components/events/EventGallery";
+import { RetreatTicketCheckout } from "@/components/events/RetreatTicketCheckout";
 import { StickyTicketBar } from "@/components/events/StickyTicketBar";
 import { type PartnerEventImage, type RetreatEvent, EVENTS_CONTACT_EMAIL, formatUSD } from "@/lib/partner-events";
 
@@ -227,22 +228,25 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
 
       {/* ───────────── REGISTRATION STATUS ───────────── */}
       <section id="registration" aria-labelledby="registration-heading" className="scroll-mt-4 px-5 py-16 sm:px-6 md:py-24">
-        <div className="mx-auto max-w-4xl">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b4f]">Tickets on Luma</p>
+        <div className="mx-auto max-w-6xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1f6b4f]">Retreat packages</p>
           <h2 id="registration-heading" className="mt-3 font-serif text-4xl font-semibold leading-tight md:text-5xl">
             Request your place
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[#2f4a3f]">
-            Choose a ticket on Luma. Host approval is required before payment is captured.
-            Prices are in USD. Check Luma for current availability and payment terms.
+            Compare the three packages below, then start your request right here. Luma handles checkout securely. Host approval is required before payment is captured.
           </p>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+          <ul className="mt-8 grid gap-4 md:grid-cols-3">
             {event.tickets.map((ticket) => (
-              <li key={ticket.name} className="rounded-2xl bg-[#fbf7ee] p-5 ring-1 ring-[#10261f]/10">
+              <li key={ticket.name} className="flex flex-col rounded-2xl bg-[#fbf7ee] p-5 ring-1 ring-[#10261f]/10">
                 <p className="text-sm font-semibold text-[#1f6b4f]">{ticket.room === "shared" ? "Shared room · designated bed" : ticket.room === "vip" ? "Premium private bedroom · private SUV" : "Private bedroom"}</p>
                 <h3 className="mt-2 font-serif text-2xl font-semibold">{ticket.name}</h3>
                 <p className="mt-3 text-xl font-semibold">{formatUSD(ticket.price)} full price</p>
-                <p className="mt-1 text-[#2f4a3f]">{depositUSD.format(ticket.minimumDeposit)} minimum deposit on Luma</p>
+                <p className="mt-1 text-[#2f4a3f]">{depositUSD.format(ticket.minimumDeposit)} minimum deposit</p>
+                <ul className="mt-4 list-disc space-y-2 border-t border-[#10261f]/15 pl-5 pt-4 text-sm leading-relaxed text-[#2f4a3f]">
+                  {ticket.features.map((feature) => <li key={feature}>{feature}</li>)}
+                </ul>
+                <RetreatTicketCheckout name={ticket.name} eventId={event.lumaEventId} ticketId={ticket.lumaTicketId} lumaUrl={event.lumaUrl} />
               </li>
             ))}
           </ul>
@@ -255,9 +259,9 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
               {EVENTS_CONTACT_EMAIL}
             </a>
           </p>
-          <a href={event.lumaUrl} rel="noopener" className="mt-6 inline-flex min-h-12 items-center rounded-md bg-[#1f6b4f] px-7 py-3 text-base font-bold text-white hover:bg-[#25805e]">
-            Request to join on Luma
-          </a>
+          <p className="mt-4 text-sm text-[#2f4a3f]">
+            Having trouble with the embedded checkout? <a href={event.lumaUrl} className="font-semibold underline underline-offset-2">Open directly on Luma</a>.
+          </p>
         </div>
       </section>
     </div>
