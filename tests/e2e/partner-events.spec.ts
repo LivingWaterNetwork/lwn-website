@@ -218,12 +218,12 @@ test.describe("Men’s Cabin Retreat", () => {
     await checkTierLayout(page, "#registration", ["Ultimate VIP Experience", "Executive · Private room", "Brotherhood · Shared room"]);
     const packages = registration.getByRole("article");
     await expect(packages).toHaveCount(3);
-    const pricesAndDeposits = [["$3,997", "$1,998.50"], ["$1,997", "$998.50"], ["$1,547", "$773.50"]];
+    const pricesAndDeposits = [["$3,997", "$3,397.45"], ["$1,997", "$1,697.45"], ["$1,547", "$1,314.95"]];
     for (let index = 0; index < pricesAndDeposits.length; index++) {
       const [price, deposit] = pricesAndDeposits[index];
       const card = packages.nth(index);
       await expect(card.getByText(price, { exact: true })).toBeVisible();
-      await expect(card.getByText(`Full price · ${deposit} minimum deposit`, { exact: true })).toBeVisible();
+      await expect(card.getByText(`Full price · ${deposit} if paid in full`, { exact: true })).toBeVisible();
       const details = card.locator("details");
       expect(await details.evaluate((element: HTMLDetailsElement) => element.open)).toBe(index === 0);
       if (index > 0) await details.locator("summary").click();

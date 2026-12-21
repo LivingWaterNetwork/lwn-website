@@ -5,7 +5,7 @@ import { CoHostLockup } from "@/components/events/CoHostLockup";
 import { EventGallery } from "@/components/events/EventGallery";
 import { EventTicketCheckout } from "@/components/events/EventTicketCheckout";
 import { StickyTicketBar } from "@/components/events/StickyTicketBar";
-import { type PartnerEventImage, type RetreatEvent, EVENTS_CONTACT_EMAIL, formatUSD } from "@/lib/partner-events";
+import { type PartnerEventImage, type RetreatEvent, EVENTS_CONTACT_EMAIL, RETREAT_FINAL_DUE_LABEL, formatUSD, retreatPaymentOptions } from "@/lib/partner-events";
 
 const rise = (ms: number) => ({ "--ev-delay": `${ms}ms` }) as React.CSSProperties;
 
@@ -23,7 +23,7 @@ const propertyPhotos = [
 const dayPhotos = [propertyPhotos[3], propertyPhotos[2], propertyPhotos[4]] as const;
 
 export function RetreatPage({ event }: { event: RetreatEvent }) {
-  const depositUSD = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
   return (
     <div data-event-page="retreat" className="bg-[#f6f2e8] pb-20 text-[#10261f] md:pb-0">
@@ -217,7 +217,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
               key={ticket.name} featured={featured} tone={tone}
               label={ticket.room === "shared" ? "Shared room" : ticket.room === "vip" ? "Private SUV · VIP" : "Private room"}
               name={ticket.name} price={formatUSD(ticket.price)}
-              priceNote={`Full price · ${depositUSD.format(ticket.minimumDeposit)} minimum deposit`}
+              priceNote={`Full price · ${usd.format(retreatPaymentOptions(ticket.price).paidInFull)} if paid in full`}
               includes={ticket.features}
               action={
                 <div className="mt-auto pt-5">
@@ -230,9 +230,50 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
               }
             />
           )} />
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#2f4a3f]">
-            If you choose a deposit, Luma lists the balance due by 11:59 p.m. ET on January 22, 2027, and says the deposit is nonrefundable if you cancel. Follow the hosts’ instructions for paying the balance.
-          </p>
+          <div id="payment-options" className="mt-10 max-w-4xl" aria-labelledby="payment-options-heading">
+            <h3 id="payment-options-heading" className="font-serif text-2xl font-semibold md:text-3xl">Three ways to pay</h3>
+            <p className="mt-2 text-[#2f4a3f]">
+              Same retreat, same programming. Choose how you pay when you register on Luma.
+            </p>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
+                <caption className="sr-only">Retreat payment options by room</caption>
+                <thead>
+                  <tr className="border-b-2 border-[#10261f]">
+                    <th scope="col" className="py-2 pr-4 font-bold">Option</th>
+                    {event.tickets.map((t) => (
+                      <th key={t.name} scope="col" className="py-2 pr-4 text-right font-bold">{t.name}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-[#d8cfbe] align-top">
+                    <th scope="row" className="py-3 pr-4 font-semibold">Paid in full<br /><span className="font-normal text-[#2f4a3f]">Save 15%</span></th>
+                    {event.tickets.map((t) => (
+                      <td key={t.name} className="py-3 pr-4 text-right tabular-nums">{usd.format(retreatPaymentOptions(t.price).paidInFull)}</td>
+                    ))}
+                  </tr>
+                  <tr className="border-b border-[#d8cfbe] align-top">
+                    <th scope="row" className="py-3 pr-4 font-semibold">Two payments<br /><span className="font-normal text-[#2f4a3f]">Save 10% · half now, half 30 days later</span></th>
+                    {event.tickets.map((t) => {
+                      const o = retreatPaymentOptions(t.price);
+                      return <td key={t.name} className="py-3 pr-4 text-right tabular-nums">{usd.format(o.twoPaymentTotal)}<br /><span className="text-[#2f4a3f]">2 × {usd.format(o.twoPaymentEach)}</span></td>;
+                    })}
+                  </tr>
+                  <tr className="border-b border-[#d8cfbe] align-top">
+                    <th scope="row" className="py-3 pr-4 font-semibold">Three payments<br /><span className="font-normal text-[#2f4a3f]">25% now, 25% 30 days later, 50% by {RETREAT_FINAL_DUE_LABEL}</span></th>
+                    {event.tickets.map((t) => {
+                      const o = retreatPaymentOptions(t.price);
+                      return <td key={t.name} className="py-3 pr-4 text-right tabular-nums">{usd.format(t.price)}<br /><span className="text-[#2f4a3f]">{usd.format(o.threePaymentFirst)} · {usd.format(o.threePaymentSecond)} · {usd.format(o.threePaymentFinal)}</span></td>;
+                    })}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-4 text-sm leading-relaxed text-[#2f4a3f]">
+              A payment that falls 30 days after your first is due by {RETREAT_FINAL_DUE_LABEL} if that comes sooner. The hosts send a secure link for any later payments. Refund terms are listed on Luma.
+            </p>
+          </div>
           <p className="mt-6">
             Questions in the meantime?{" "}
             <a className="font-semibold text-[#1f6b4f] underline underline-offset-2" href={`mailto:${EVENTS_CONTACT_EMAIL}?subject=Men%E2%80%99s%20Cabin%20Retreat`}>
