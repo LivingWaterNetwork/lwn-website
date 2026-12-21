@@ -9,6 +9,7 @@ import {
   partnerEventPath,
   partnerEvents,
   retreatEvent,
+  retreatPaymentOptions,
   visiblePartnerEvents,
 } from "@/lib/partner-events";
 
@@ -101,10 +102,15 @@ describe("retreat (public Luma listing)", () => {
     expect(readdirSync(dir).filter((f) => f.startsWith("cabin"))).toEqual([]);
   });
   it("matches the three public Luma tickets, including the bookable VIP option", () => {
-    expect(retreatEvent.tickets.map((t) => [t.name, t.price, t.minimumDeposit])).toEqual([
-      ["Brotherhood · Shared room", 1547, 773.50],
-      ["Executive · Private room", 1997, 998.50],
-      ["Ultimate VIP Experience", 3997, 1998.50],
+    expect(retreatEvent.tickets.map((t) => [t.name, t.price])).toEqual([
+      ["Brotherhood · Shared room", 1547],
+      ["Executive · Private room", 1997],
+      ["Ultimate VIP Experience", 3997],
+    ]);
+    expect(retreatEvent.tickets.map((t) => retreatPaymentOptions(t.price))).toEqual([
+      { paidInFull: 1314.95, twoPaymentTotal: 1392.3, twoPaymentEach: 696.15, threePaymentFirst: 386.75, threePaymentSecond: 386.75, threePaymentFinal: 773.5 },
+      { paidInFull: 1697.45, twoPaymentTotal: 1797.3, twoPaymentEach: 898.65, threePaymentFirst: 499.25, threePaymentSecond: 499.25, threePaymentFinal: 998.5 },
+      { paidInFull: 3397.45, twoPaymentTotal: 3597.3, twoPaymentEach: 1798.65, threePaymentFirst: 999.25, threePaymentSecond: 999.25, threePaymentFinal: 1998.5 },
     ]);
     expect(retreatEvent.rooms.find((r) => r.id === "vip")?.detail).toMatch(/private round-trip executive SUV/);
     expect(retreatEvent.included).toContain("Round-trip transportation from Atlanta with every ticket");

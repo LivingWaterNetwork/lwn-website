@@ -86,7 +86,6 @@ export interface RetreatTicket {
   name: string;
   room: "shared" | "private" | "vip";
   price: number;
-  minimumDeposit: number;
   lumaTicketId: string;
   features: readonly string[];
 }
@@ -342,22 +341,44 @@ export const retreatEvent: RetreatEvent = {
   ],
   tickets: [
     {
-      name: "Brotherhood · Shared room", room: "shared", price: 1547, minimumDeposit: 773.50,
+      name: "Brotherhood · Shared room", room: "shared", price: 1547,
       lumaTicketId: "ttype-0Z1sUKWruXWVb5L",
       features: ["Your own designated bed in a shared room", "Round-trip group transportation from Atlanta", "All scheduled meals and retreat sessions", "Welcome gifts, Bible, leadership journal, and a 90-day growth plan"],
     },
     {
-      name: "Executive · Private room", room: "private", price: 1997, minimumDeposit: 998.50,
+      name: "Executive · Private room", room: "private", price: 1997,
       lumaTicketId: "ttype-XKsWA8sAXhB0kd2",
       features: ["Everything in Brotherhood, plus your own private bedroom", "Personalized in-room hospitality", "In-room snacks and refreshments", "Priority room selection where available"],
     },
     {
-      name: "Ultimate VIP Experience", room: "vip", price: 3997, minimumDeposit: 1998.50,
+      name: "Ultimate VIP Experience", room: "vip", price: 3997,
       lumaTicketId: "ttype-YmrXLVM7p0JqJbY",
       features: ["Premium private bedroom and concierge support", "Private executive SUV from Atlanta and back, instead of group transportation", "Upgraded gifts, materials, and in-room refreshments", "Additional guest-speaker access and exclusive Inner Council conversations", "Priority wellness amenities where available"],
     },
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Retreat payment options (agreed by the hosts, Dec 18, 2026)
+// ---------------------------------------------------------------------------
+
+/** Last day any retreat payment can fall due. */
+export const RETREAT_FINAL_DUE_LABEL = "January 22, 2027";
+
+const cents = (n: number) => Math.round(n * 100) / 100;
+
+/** The three ways to pay for a retreat ticket, from its full price. */
+export function retreatPaymentOptions(price: number) {
+  const twoPaymentTotal = cents(price * 0.9);
+  return {
+    paidInFull: cents(price * 0.85),
+    twoPaymentTotal,
+    twoPaymentEach: cents(twoPaymentTotal / 2),
+    threePaymentFirst: cents(price * 0.25),
+    threePaymentSecond: cents(price * 0.25),
+    threePaymentFinal: cents(price * 0.5),
+  };
+}
 
 export const partnerEvents: readonly PartnerEvent[] = [brunchEvent, retreatEvent];
 
