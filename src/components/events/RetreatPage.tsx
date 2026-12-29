@@ -31,7 +31,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
         href="#registration"
         external={false}
         label="See retreat tickets"
-        detail="Retreat · Feb 5–7, 2027"
+        detail="Retreat · Late spring 2027"
         heroId="retreat-hero"
         endId="registration"
         theme="forest"
@@ -67,7 +67,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
           <div className="ev-rise mx-auto mt-auto w-full max-w-3xl pt-8 md:pt-14" style={rise(320)}>
             <dl className="grid grid-cols-3 divide-x divide-[#fbf3e4]/30 border-y border-[#fbf3e4]/30 text-center">
               {[
-                ["Dates", "Feb 5–7, 2027"],
+                ["Dates", "Late spring 2027 (tentatively May 28–30)"],
                 ["From", "Fri 4:00 p.m."],
                 ["To", "Sun 10:30 a.m."],
               ].map(([k, v]) => (
@@ -184,7 +184,7 @@ export function RetreatPage({ event }: { event: RetreatEvent }) {
             {[
               ["Where is it?", `In the ${event.region}. We keep the exact address private. Confirmed guests receive it, with arrival instructions, directly from the hosts.`],
               ["Is transportation provided?", "Every ticket includes round-trip transportation from Atlanta. Brotherhood and Executive use group transportation; Ultimate VIP uses a private executive SUV. The hosts share pickup details with confirmed guests."],
-              ["When do I arrive and leave?", "Arrive from 4:00 p.m. on Friday, February 5. The retreat closes at 10:30 a.m. on Sunday, February 7."],
+              ["When do I arrive and leave?", "Arrive from 4:00 p.m. on the Friday. The retreat closes at 10:30 a.m. on the Sunday. The tentative dates are May 28–30, 2027, and we’ll confirm them soon."],
               ["Who is hosting?", "Living Water Network and Malchut Impact Collective, as equal co-hosts."],
               ["Who do I ask?", `Write to ${EVENTS_CONTACT_EMAIL} and the Living Water Network team will reply.`],
             ].map(([q, a]) => (

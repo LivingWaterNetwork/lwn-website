@@ -340,7 +340,7 @@ export function BrunchPage({ event }: { event: BrunchEvent }) {
           <div className="flex flex-col gap-3">
             {isRetreatPublic() && (
               <Link href={partnerEventPath(retreatEvent)} className="flex min-h-14 items-center justify-between gap-3 border-b border-[#fbf3e4]/25 py-3 font-medium transition hover:border-[#e8a33d] hover:text-[#f3c06a]">
-                <span>Explore the Men’s Cabin Retreat <span className="block text-sm font-normal text-[#fbf3e4]/80">February 5–7, 2027 · Separate registration</span></span>
+                <span>Explore the Men’s Cabin Retreat <span className="block text-sm font-normal text-[#fbf3e4]/80">Late spring 2027 · Separate registration</span></span>
                 <span aria-hidden="true">→</span>
               </Link>
             )}
