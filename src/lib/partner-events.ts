@@ -275,10 +275,10 @@ export const retreatEvent: RetreatEvent = {
   name: "Men’s Cabin Retreat",
   tagline:
     "A weekend away in the North Georgia mountains: fire, meals, quiet and honest conversation with other men.",
-  dateLabel: "Late spring 2027 (tentatively May 28–30)",
-  dateTime: "2027-05-28",
-  startISO: "2027-05-28T16:00:00-04:00",
-  endISO: "2027-05-30T10:30:00-04:00",
+  dateLabel: "Spring 2027 (tentatively April 30–May 2)",
+  dateTime: "2027-04-30",
+  startISO: "2027-04-30T16:00:00-04:00",
+  endISO: "2027-05-02T10:30:00-04:00",
   timeLabel: "Friday 4:00 p.m. to Sunday 10:30 a.m. ET",
   lumaUrl: "https://luma.com/4yww86pq",
   region: "North Georgia mountains",
@@ -330,7 +330,7 @@ export const retreatEvent: RetreatEvent = {
     },
   ],
   included: [
-    "Two nights in late spring 2027",
+    "Two nights in spring 2027",
     "Scheduled meals and hospitality",
     "Round-trip transportation from Atlanta with every ticket",
     "Welcome gifts",
@@ -363,7 +363,7 @@ export const retreatEvent: RetreatEvent = {
 // ---------------------------------------------------------------------------
 
 /** Last day any retreat payment can fall due. */
-export const RETREAT_FINAL_DUE_LABEL = "May 14, 2027";
+export const RETREAT_FINAL_DUE_LABEL = "April 16, 2027";
 
 const cents = (n: number) => Math.round(n * 100) / 100;
 
